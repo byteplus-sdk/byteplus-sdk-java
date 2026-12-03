@@ -146,4 +146,24 @@ public interface VodUploadObjectRequestOrBuilder extends
    */
   com.google.protobuf.ByteString
       getUploadHostPreferBytes();
+
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 8;</code>
+   * @return The clientNetWorkMode.
+   */
+  java.lang.String getClientNetWorkMode();
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 8;</code>
+   * @return The bytes for clientNetWorkMode.
+   */
+  com.google.protobuf.ByteString
+      getClientNetWorkModeBytes();
 }

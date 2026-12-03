@@ -48,4 +48,19 @@ public interface ApplyResponseOrBuilder extends
    */
   com.google.protobuf.ByteString
       getSDKParamBytes();
+
+  /**
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+   * @return Whether the vpcTosUploadAddress field is set.
+   */
+  boolean hasVpcTosUploadAddress();
+  /**
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+   * @return The vpcTosUploadAddress.
+   */
+  com.byteplus.service.vod.model.business.VpcTosUploadAddress getVpcTosUploadAddress();
+  /**
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+   */
+  com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder getVpcTosUploadAddressOrBuilder();
 }

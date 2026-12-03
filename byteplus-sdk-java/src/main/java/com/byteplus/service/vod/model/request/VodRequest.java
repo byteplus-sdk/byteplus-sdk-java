@@ -674,368 +674,370 @@ public final class VodRequest {
       "me\030\001 \001(\t\022A\n\007URLSets\030\002 \003(\01320.Byteplus.Vod" +
       ".Models.Business.VodUrlUploadURLSet\"/\n\035V" +
       "odQueryUploadTaskInfoRequest\022\016\n\006JobIds\030\001" +
-      " \001(\t\"\277\001\n\031VodApplyUploadInfoRequest\022\021\n\tSp" +
+      " \001(\t\"\332\001\n\031VodApplyUploadInfoRequest\022\021\n\tSp" +
       "aceName\030\001 \001(\t\022\022\n\nSessionKey\030\002 \001(\t\022\020\n\010Fil" +
       "eSize\030\003 \001(\001\022\020\n\010FileType\030\004 \001(\t\022\020\n\010FileNam" +
       "e\030\005 \001(\t\022\024\n\014StorageClass\030\006 \001(\005\022\025\n\rFileExt" +
-      "ension\030\007 \001(\t\022\030\n\020UploadHostPrefer\030\010 \001(\t\"\365" +
-      "\001\n\025VodUploadMediaRequest\022\021\n\tSpaceName\030\001 " +
-      "\001(\t\022\020\n\010FilePath\030\002 \001(\t\022\024\n\014CallbackArgs\030\003 " +
-      "\001(\t\022\021\n\tFunctions\030\004 \001(\t\022\020\n\010FileName\030\005 \001(\t" +
-      "\022\024\n\014StorageClass\030\006 \001(\005\022\025\n\rFileExtension\030" +
-      "\007 \001(\t\022\027\n\017VodUploadSource\030\010 \001(\t\022\030\n\020Upload" +
-      "HostPrefer\030\t \001(\t\022\034\n\024SupportParseManifest" +
-      "\030\020 \001(\010\"\275\001\n\030VodUploadMaterialRequest\022\021\n\tS" +
-      "paceName\030\001 \001(\t\022\020\n\010FilePath\030\002 \001(\t\022\024\n\014Call" +
-      "backArgs\030\003 \001(\t\022\021\n\tFunctions\030\004 \001(\t\022\020\n\010Fil" +
-      "eType\030\005 \001(\t\022\020\n\010FileName\030\006 \001(\t\022\025\n\rFileExt" +
-      "ension\030\007 \001(\t\022\030\n\020UploadHostPrefer\030\010 \001(\t\"\251" +
-      "\001\n\026VodUploadObjectRequest\022\021\n\tSpaceName\030\001" +
-      " \001(\t\022\020\n\010FilePath\030\002 \001(\t\022\024\n\014CallbackArgs\030\003" +
-      " \001(\t\022\021\n\tFunctions\030\004 \001(\t\022\020\n\010FileName\030\005 \001(" +
-      "\t\022\025\n\rFileExtension\030\006 \001(\t\022\030\n\020UploadHostPr" +
-      "efer\030\007 \001(\t\"\205\001\n\032VodCommitUploadInfoReques" +
-      "t\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nSessionKey\030\002 \001(\t" +
-      "\022\024\n\014CallbackArgs\030\003 \001(\t\022\021\n\tFunctions\030\004 \001(" +
-      "\t\022\027\n\017VodUploadSource\030\005 \001(\t\"=\n\027VodUrlUplo" +
-      "adJsonRequest\022\021\n\tSpaceName\030\001 \001(\t\022\017\n\007URLS" +
-      "ets\030\002 \001(\t\"a\n\035VodParseUploadManifestReque" +
-      "st\022\021\n\tSpaceName\030\001 \001(\t\022\024\n\014ManifestType\030\002 " +
-      "\001(\t\022\027\n\017ManifestContent\030\003 \001(\t\"i\n&VodListF" +
-      "ileMetaInfosByFileNamesRequest\022\021\n\tSpaceN" +
-      "ame\030\001 \001(\t\022\030\n\020FileNameEncodeds\030\002 \001(\t\022\022\n\nB" +
-      "ucketName\030\003 \001(\t\".\n\036VodGetRecommendedPost" +
-      "erRequest\022\014\n\004Vids\030\001 \001(\t\"A\n\"VodUpdateMedi" +
-      "aPublishStatusRequest\022\013\n\003Vid\030\001 \001(\t\022\016\n\006St" +
-      "atus\030\002 \001(\t\"n\n!VodUpdateMediaStorageClass" +
-      "Request\022\014\n\004Vids\030\001 \001(\t\022\024\n\014StorageClass\030\002 " +
-      "\001(\t\022\024\n\014CallbackArgs\030\003 \001(\t\022\017\n\007FileIds\030\004 \001" +
-      "(\t\"\234\002\n\031VodUpdateMediaInfoRequest\022\013\n\003Vid\030" +
-      "\001 \001(\t\022/\n\tPosterUri\030\002 \001(\0132\034.google.protob" +
-      "uf.StringValue\022+\n\005Title\030\003 \001(\0132\034.google.p" +
-      "rotobuf.StringValue\0221\n\013Description\030\004 \001(\013" +
-      "2\034.google.protobuf.StringValue\022*\n\004Tags\030\005" +
-      " \001(\0132\034.google.protobuf.StringValue\0225\n\020Cl" +
-      "assificationId\030\006 \001(\0132\033.google.protobuf.I" +
-      "nt64Value\">\n\027VodGetMediaInfosRequest\022\014\n\004" +
-      "Vids\030\001 \001(\t\022\025\n\rNeedSmartInfo\030\002 \001(\010\";\n\025Vod" +
-      "DeleteMediaRequest\022\014\n\004Vids\030\001 \001(\t\022\024\n\014Call" +
-      "backArgs\030\002 \001(\t\"P\n\032VodDeleteTranscodesReq" +
-      "uest\022\013\n\003Vid\030\001 \001(\t\022\017\n\007FileIds\030\002 \001(\t\022\024\n\014Ca" +
-      "llbackArgs\030\003 \001(\t\"D\n\034VodDeleteMediaTosFil" +
-      "eRequest\022\021\n\tFileNames\030\001 \003(\t\022\021\n\tSpaceName" +
-      "\030\002 \001(\t\"\216\002\n\026VodGetMediaListRequest\022\021\n\tSpa" +
-      "ceName\030\001 \001(\t\022\013\n\003Vid\030\002 \001(\t\022\016\n\006Status\030\003 \001(" +
-      "\t\022\r\n\005Order\030\004 \001(\t\022\014\n\004Tags\030\005 \001(\t\022\021\n\tStartT" +
-      "ime\030\006 \001(\t\022\017\n\007EndTime\030\007 \001(\t\022\016\n\006Offset\030\010 \001" +
-      "(\t\022\020\n\010PageSize\030\t \001(\t\022\031\n\021ClassificationId" +
-      "s\030\n \001(\t\022\031\n\021TosStorageClasses\030\013 \001(\t\022\030\n\020Vo" +
-      "dUploadSources\030\014 \001(\t\022\021\n\tSmartTags\030\r \001(\t\"" +
-      "\346\001\n\035VodGetSubtitleInfoListRequest\022\013\n\003Vid" +
-      "\030\001 \001(\t\022\017\n\007FileIds\030\002 \001(\t\022\021\n\tLanguages\030\003 \001" +
-      "(\t\022\017\n\007Formats\030\004 \001(\t\022\023\n\013LanguageIds\030\005 \001(\t" +
-      "\022\023\n\013SubtitleIds\030\006 \001(\t\022\016\n\006Status\030\007 \001(\t\022\r\n" +
-      "\005Title\030\010 \001(\t\022\013\n\003Tag\030\t \001(\t\022\016\n\006Offset\030\n \001(" +
-      "\t\022\020\n\010PageSize\030\013 \001(\t\022\013\n\003Ssl\030\014 \001(\t\"r\n\036VodU" +
-      "pdateSubtitleStatusRequest\022\013\n\003Vid\030\001 \001(\t\022" +
-      "\017\n\007FileIds\030\002 \001(\t\022\021\n\tLanguages\030\003 \001(\t\022\017\n\007F" +
-      "ormats\030\004 \001(\t\022\016\n\006Status\030\005 \001(\t\"\265\001\n\034VodUpda" +
-      "teSubtitleInfoRequest\022\013\n\003Vid\030\001 \001(\t\022\016\n\006Fi" +
-      "leId\030\002 \001(\t\022\020\n\010Language\030\003 \001(\t\022\016\n\006Format\030\004" +
-      " \001(\t\022+\n\005Title\030\006 \001(\0132\034.google.protobuf.St" +
-      "ringValue\022)\n\003Tag\030\007 \001(\0132\034.google.protobuf" +
-      ".StringValue\"w\n VodGetAuditFramesForAudi" +
-      "tRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010Strategy\030\002 \001(\t\022" +
-      "\031\n\021MinNumberOfFrames\030\003 \001(\t\022\031\n\021MaxNumberO" +
-      "fFrames\030\004 \001(\t\"\241\002\n\035VodGetMLFramesForAudit" +
-      "Request\022\013\n\003Vid\030\001 \001(\t\022\020\n\010Strategy\030\002 \001(\t\022\020" +
-      "\n\010FrameOpt\030\003 \001(\t\022\020\n\010FrameFps\030\004 \001(\t\022\026\n\016Nu" +
-      "mberOfFrames\030\005 \001(\t\022\024\n\014CutTimeMills\030\006 \001(\t" +
-      "\022\026\n\016NeedFirstFrame\030\007 \001(\t\022\025\n\rNeedLastFram" +
-      "e\030\010 \001(\t\022\025\n\rStartTimeMill\030\t \001(\t\022\023\n\013EndTim" +
-      "eMill\030\n \001(\t\022\031\n\021MinNumberOfFrames\030\013 \001(\t\022\031" +
-      "\n\021MaxNumberOfFrames\030\014 \001(\t\"U\n!VodGetBette" +
-      "rFramesForAuditRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010S" +
-      "trategy\030\002 \001(\t\022\021\n\tCoverRate\030\003 \001(\t\"?\n\036VodG" +
-      "etAudioInfoForAuditRequest\022\013\n\003Vid\030\001 \001(\t\022" +
-      "\020\n\010Strategy\030\002 \001(\t\"P\n/VodGetAutomaticSpee" +
-      "chRecognitionForAuditRequest\022\013\n\003Vid\030\001 \001(" +
-      "\t\022\020\n\010Strategy\030\002 \001(\t\"I\n(VodGetAudioEventD" +
-      "etectionForAuditRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010" +
-      "Strategy\030\002 \001(\t\"q\n#VodCreateVideoClassifi" +
-      "cationRequest\022\021\n\tSpaceName\030\001 \001(\t\022\r\n\005Leve" +
-      "l\030\002 \001(\005\022\020\n\010ParentId\030\003 \001(\003\022\026\n\016Classificat" +
-      "ion\030\004 \001(\t\"j\n#VodUpdateVideoClassificatio" +
-      "nRequest\022\021\n\tSpaceName\030\001 \001(\t\022\030\n\020Classific" +
-      "ationId\030\002 \001(\003\022\026\n\016Classification\030\003 \001(\t\"R\n" +
-      "#VodDeleteVideoClassificationRequest\022\021\n\t" +
+      "ension\030\007 \001(\t\022\030\n\020UploadHostPrefer\030\010 \001(\t\022\031" +
+      "\n\021ClientNetWorkMode\030\t \001(\t\"\220\002\n\025VodUploadM" +
+      "ediaRequest\022\021\n\tSpaceName\030\001 \001(\t\022\020\n\010FilePa" +
+      "th\030\002 \001(\t\022\024\n\014CallbackArgs\030\003 \001(\t\022\021\n\tFuncti" +
+      "ons\030\004 \001(\t\022\020\n\010FileName\030\005 \001(\t\022\024\n\014StorageCl" +
+      "ass\030\006 \001(\005\022\025\n\rFileExtension\030\007 \001(\t\022\027\n\017VodU" +
+      "ploadSource\030\010 \001(\t\022\030\n\020UploadHostPrefer\030\t " +
+      "\001(\t\022\034\n\024SupportParseManifest\030\020 \001(\010\022\031\n\021Cli" +
+      "entNetWorkMode\030\021 \001(\t\"\330\001\n\030VodUploadMateri" +
+      "alRequest\022\021\n\tSpaceName\030\001 \001(\t\022\020\n\010FilePath" +
+      "\030\002 \001(\t\022\024\n\014CallbackArgs\030\003 \001(\t\022\021\n\tFunction" +
+      "s\030\004 \001(\t\022\020\n\010FileType\030\005 \001(\t\022\020\n\010FileName\030\006 " +
+      "\001(\t\022\025\n\rFileExtension\030\007 \001(\t\022\030\n\020UploadHost" +
+      "Prefer\030\010 \001(\t\022\031\n\021ClientNetWorkMode\030\t \001(\t\"" +
+      "\304\001\n\026VodUploadObjectRequest\022\021\n\tSpaceName\030" +
+      "\001 \001(\t\022\020\n\010FilePath\030\002 \001(\t\022\024\n\014CallbackArgs\030" +
+      "\003 \001(\t\022\021\n\tFunctions\030\004 \001(\t\022\020\n\010FileName\030\005 \001" +
+      "(\t\022\025\n\rFileExtension\030\006 \001(\t\022\030\n\020UploadHostP" +
+      "refer\030\007 \001(\t\022\031\n\021ClientNetWorkMode\030\010 \001(\t\"\205" +
+      "\001\n\032VodCommitUploadInfoRequest\022\021\n\tSpaceNa" +
+      "me\030\001 \001(\t\022\022\n\nSessionKey\030\002 \001(\t\022\024\n\014Callback" +
+      "Args\030\003 \001(\t\022\021\n\tFunctions\030\004 \001(\t\022\027\n\017VodUplo" +
+      "adSource\030\005 \001(\t\"=\n\027VodUrlUploadJsonReques" +
+      "t\022\021\n\tSpaceName\030\001 \001(\t\022\017\n\007URLSets\030\002 \001(\t\"a\n" +
+      "\035VodParseUploadManifestRequest\022\021\n\tSpaceN" +
+      "ame\030\001 \001(\t\022\024\n\014ManifestType\030\002 \001(\t\022\027\n\017Manif" +
+      "estContent\030\003 \001(\t\"i\n&VodListFileMetaInfos" +
+      "ByFileNamesRequest\022\021\n\tSpaceName\030\001 \001(\t\022\030\n" +
+      "\020FileNameEncodeds\030\002 \001(\t\022\022\n\nBucketName\030\003 " +
+      "\001(\t\".\n\036VodGetRecommendedPosterRequest\022\014\n" +
+      "\004Vids\030\001 \001(\t\"A\n\"VodUpdateMediaPublishStat" +
+      "usRequest\022\013\n\003Vid\030\001 \001(\t\022\016\n\006Status\030\002 \001(\t\"n" +
+      "\n!VodUpdateMediaStorageClassRequest\022\014\n\004V" +
+      "ids\030\001 \001(\t\022\024\n\014StorageClass\030\002 \001(\t\022\024\n\014Callb" +
+      "ackArgs\030\003 \001(\t\022\017\n\007FileIds\030\004 \001(\t\"\234\002\n\031VodUp" +
+      "dateMediaInfoRequest\022\013\n\003Vid\030\001 \001(\t\022/\n\tPos" +
+      "terUri\030\002 \001(\0132\034.google.protobuf.StringVal" +
+      "ue\022+\n\005Title\030\003 \001(\0132\034.google.protobuf.Stri" +
+      "ngValue\0221\n\013Description\030\004 \001(\0132\034.google.pr" +
+      "otobuf.StringValue\022*\n\004Tags\030\005 \001(\0132\034.googl" +
+      "e.protobuf.StringValue\0225\n\020Classification" +
+      "Id\030\006 \001(\0132\033.google.protobuf.Int64Value\">\n" +
+      "\027VodGetMediaInfosRequest\022\014\n\004Vids\030\001 \001(\t\022\025" +
+      "\n\rNeedSmartInfo\030\002 \001(\010\";\n\025VodDeleteMediaR" +
+      "equest\022\014\n\004Vids\030\001 \001(\t\022\024\n\014CallbackArgs\030\002 \001" +
+      "(\t\"P\n\032VodDeleteTranscodesRequest\022\013\n\003Vid\030" +
+      "\001 \001(\t\022\017\n\007FileIds\030\002 \001(\t\022\024\n\014CallbackArgs\030\003" +
+      " \001(\t\"D\n\034VodDeleteMediaTosFileRequest\022\021\n\t" +
+      "FileNames\030\001 \003(\t\022\021\n\tSpaceName\030\002 \001(\t\"\216\002\n\026V" +
+      "odGetMediaListRequest\022\021\n\tSpaceName\030\001 \001(\t" +
+      "\022\013\n\003Vid\030\002 \001(\t\022\016\n\006Status\030\003 \001(\t\022\r\n\005Order\030\004" +
+      " \001(\t\022\014\n\004Tags\030\005 \001(\t\022\021\n\tStartTime\030\006 \001(\t\022\017\n" +
+      "\007EndTime\030\007 \001(\t\022\016\n\006Offset\030\010 \001(\t\022\020\n\010PageSi" +
+      "ze\030\t \001(\t\022\031\n\021ClassificationIds\030\n \001(\t\022\031\n\021T" +
+      "osStorageClasses\030\013 \001(\t\022\030\n\020VodUploadSourc" +
+      "es\030\014 \001(\t\022\021\n\tSmartTags\030\r \001(\t\"\346\001\n\035VodGetSu" +
+      "btitleInfoListRequest\022\013\n\003Vid\030\001 \001(\t\022\017\n\007Fi" +
+      "leIds\030\002 \001(\t\022\021\n\tLanguages\030\003 \001(\t\022\017\n\007Format" +
+      "s\030\004 \001(\t\022\023\n\013LanguageIds\030\005 \001(\t\022\023\n\013Subtitle" +
+      "Ids\030\006 \001(\t\022\016\n\006Status\030\007 \001(\t\022\r\n\005Title\030\010 \001(\t" +
+      "\022\013\n\003Tag\030\t \001(\t\022\016\n\006Offset\030\n \001(\t\022\020\n\010PageSiz" +
+      "e\030\013 \001(\t\022\013\n\003Ssl\030\014 \001(\t\"r\n\036VodUpdateSubtitl" +
+      "eStatusRequest\022\013\n\003Vid\030\001 \001(\t\022\017\n\007FileIds\030\002" +
+      " \001(\t\022\021\n\tLanguages\030\003 \001(\t\022\017\n\007Formats\030\004 \001(\t" +
+      "\022\016\n\006Status\030\005 \001(\t\"\265\001\n\034VodUpdateSubtitleIn" +
+      "foRequest\022\013\n\003Vid\030\001 \001(\t\022\016\n\006FileId\030\002 \001(\t\022\020" +
+      "\n\010Language\030\003 \001(\t\022\016\n\006Format\030\004 \001(\t\022+\n\005Titl" +
+      "e\030\006 \001(\0132\034.google.protobuf.StringValue\022)\n" +
+      "\003Tag\030\007 \001(\0132\034.google.protobuf.StringValue" +
+      "\"w\n VodGetAuditFramesForAuditRequest\022\013\n\003" +
+      "Vid\030\001 \001(\t\022\020\n\010Strategy\030\002 \001(\t\022\031\n\021MinNumber" +
+      "OfFrames\030\003 \001(\t\022\031\n\021MaxNumberOfFrames\030\004 \001(" +
+      "\t\"\241\002\n\035VodGetMLFramesForAuditRequest\022\013\n\003V" +
+      "id\030\001 \001(\t\022\020\n\010Strategy\030\002 \001(\t\022\020\n\010FrameOpt\030\003" +
+      " \001(\t\022\020\n\010FrameFps\030\004 \001(\t\022\026\n\016NumberOfFrames" +
+      "\030\005 \001(\t\022\024\n\014CutTimeMills\030\006 \001(\t\022\026\n\016NeedFirs" +
+      "tFrame\030\007 \001(\t\022\025\n\rNeedLastFrame\030\010 \001(\t\022\025\n\rS" +
+      "tartTimeMill\030\t \001(\t\022\023\n\013EndTimeMill\030\n \001(\t\022" +
+      "\031\n\021MinNumberOfFrames\030\013 \001(\t\022\031\n\021MaxNumberO" +
+      "fFrames\030\014 \001(\t\"U\n!VodGetBetterFramesForAu" +
+      "ditRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010Strategy\030\002 \001(" +
+      "\t\022\021\n\tCoverRate\030\003 \001(\t\"?\n\036VodGetAudioInfoF" +
+      "orAuditRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010Strategy\030" +
+      "\002 \001(\t\"P\n/VodGetAutomaticSpeechRecognitio" +
+      "nForAuditRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010Strateg" +
+      "y\030\002 \001(\t\"I\n(VodGetAudioEventDetectionForA" +
+      "uditRequest\022\013\n\003Vid\030\001 \001(\t\022\020\n\010Strategy\030\002 \001" +
+      "(\t\"q\n#VodCreateVideoClassificationReques" +
+      "t\022\021\n\tSpaceName\030\001 \001(\t\022\r\n\005Level\030\002 \001(\005\022\020\n\010P" +
+      "arentId\030\003 \001(\003\022\026\n\016Classification\030\004 \001(\t\"j\n" +
+      "#VodUpdateVideoClassificationRequest\022\021\n\t" +
       "SpaceName\030\001 \001(\t\022\030\n\020ClassificationId\030\002 \001(" +
-      "\003\"Q\n\"VodListVideoClassificationsRequest\022" +
-      "\021\n\tSpaceName\030\001 \001(\t\022\030\n\020ClassificationId\030\002" +
-      " \001(\003\"&\n\027VodListSnapshotsRequest\022\013\n\003Vid\030\001" +
-      " \001(\t\"Z\n\025VodGetFileListRequest\022\021\n\tSpaceNa" +
-      "me\030\001 \001(\t\022\016\n\006Prefix\030\002 \001(\t\022\r\n\005Limit\030\003 \001(\t\022" +
-      "\017\n\007Starter\030\004 \001(\t\"\255\001\n\026VodGetFileInfosRequ" +
-      "est\022\021\n\tSpaceName\030\001 \001(\t\022\030\n\020EncodedFileNam" +
-      "es\030\002 \001(\t\022\022\n\nBucketName\030\003 \001(\t\022\027\n\017NeedDown" +
-      "loadUrl\030\004 \001(\010\022\036\n\026DownloadUrlNetworkType\030" +
-      "\005 \001(\t\022\031\n\021DownloadUrlExpire\030\006 \001(\003\"-\n\036VodE" +
-      "xtractMediaMetaTaskRequest\022\013\n\003Vid\030\001 \001(\t\"" +
-      "\212\002\n\027VodStartWorkflowRequest\022\013\n\003Vid\030\001 \001(\t" +
-      "\022\022\n\nTemplateId\030\002 \001(\t\022;\n\005Input\030\003 \001(\0132,.By" +
-      "teplus.Vod.Models.Business.WorkflowParam" +
-      "s\022\020\n\010Priority\030\004 \001(\005\022\024\n\014CallbackArgs\030\005 \001(" +
-      "\t\022\031\n\021EnableLowPriority\030\006 \001(\010\022:\n\tDirectUr" +
-      "l\030\007 \001(\0132\'.Byteplus.Vod.Models.Business.D" +
-      "irectUrl\022\022\n\nTaskListId\030\010 \001(\t\"D\n!VodRetri" +
-      "eveTranscodeResultRequest\022\013\n\003Vid\030\001 \001(\t\022\022" +
-      "\n\nResultType\030\002 \001(\t\"\237\002\n\037VodListWorkflowEx" +
-      "ecutionRequest\022\r\n\005RunId\030\001 \001(\t\022\013\n\003Vid\030\002 \001" +
-      "(\t\022\021\n\tSpaceName\030\003 \001(\t\022\022\n\nTemplateId\030\004 \001(" +
-      "\t\022\022\n\nTaskListId\030\005 \001(\t\022\031\n\021EnableLowPriori" +
-      "ty\030\006 \001(\t\022\021\n\tJobSource\030\007 \001(\t\022\016\n\006Status\030\010 " +
-      "\001(\t\022\021\n\tStartTime\030\t \001(\t\022\017\n\007EndTime\030\n \001(\t\022" +
-      "\020\n\010PageSize\030\013 \001(\t\022\016\n\006Offset\030\014 \001(\t\022\022\n\nOrd" +
-      "erByKey\030\r \001(\t\022\r\n\005Order\030\016 \001(\t\"5\n$VodGetWo" +
-      "rkflowExecutionDetailRequest\022\r\n\005RunId\030\001 " +
-      "\001(\t\",\n\033VodGetWorkflowResultRequest\022\r\n\005Ru" +
-      "nId\030\001 \001(\t\"N\n$VodGetWorkflowExecutionStat" +
-      "usRequest\022\r\n\005RunId\030\001 \001(\t\022\027\n\017NeedTasksDet" +
-      "ail\030\002 \001(\t\"\234\001\n#VodSubmitDirectEditTaskAsy" +
-      "ncRequest\022\020\n\010Uploader\030\001 \001(\t\022\023\n\013Applicati" +
-      "on\030\002 \001(\t\022\021\n\tEditParam\030\004 \001(\014\022\020\n\010Priority\030" +
-      "\005 \001(\005\022\023\n\013CallbackUri\030\006 \001(\t\022\024\n\014CallbackAr" +
-      "gs\030\007 \001(\t\"/\n\035VodGetDirectEditResultReques" +
-      "t\022\016\n\006ReqIds\030\001 \003(\t\"0\n\037VodGetDirectEditPro" +
-      "gressRequest\022\r\n\005ReqId\030\001 \001(\t\"v\n\025VodCreate" +
-      "SpaceRequest\022\021\n\tSpaceName\030\001 \001(\t\022\023\n\013Proje" +
-      "ctName\030\002 \001(\t\022\023\n\013Description\030\003 \001(\t\022\016\n\006Reg" +
-      "ion\030\004 \001(\t\022\020\n\010UserName\030\005 \001(\t\"-\n\030VodGetSpa" +
-      "ceDetailRequest\022\021\n\tSpaceName\030\001 \001(\t\"I\n\023Vo" +
-      "dListSpaceRequest\022\016\n\006Offset\030\001 \001(\001\022\r\n\005Lim" +
-      "it\030\002 \001(\001\022\023\n\013ProjectName\030\003 \001(\t\"?\n\025VodUpda" +
-      "teSpaceRequest\022\021\n\tSpaceName\030\001 \001(\t\022\023\n\013Des" +
-      "cription\030\004 \001(\t\"^\n!VodUpdateSpaceUploadCo" +
-      "nfigRequest\022\021\n\tSpaceName\030\001 \001(\t\022\021\n\tConfig" +
-      "Key\030\002 \001(\t\022\023\n\013ConfigValue\030\003 \001(\t\"\201\001\n%VodDe" +
-      "scribeVodSpaceStorageDataRequest\022\021\n\tSpac" +
-      "eList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTim" +
-      "e\030\003 \001(\t\022\023\n\013Aggregation\030\004 \001(\005\022\014\n\004Type\030\005 \001" +
-      "(\t\"i\n\025VodStartDomainRequest\022\021\n\tSpaceName" +
-      "\030\001 \001(\t\022\022\n\nDomainType\030\002 \001(\t\022\016\n\006Domain\030\003 \001" +
-      "(\t\022\031\n\021SourceStationType\030\004 \001(\005\"h\n\024VodStop" +
-      "DomainRequest\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nDoma" +
-      "inType\030\002 \001(\t\022\016\n\006Domain\030\003 \001(\t\022\031\n\021SourceSt" +
-      "ationType\030\004 \001(\005\"c\n%VodUpdateDomainPlayRu" +
-      "leRequestRequest\022\021\n\tSpaceName\030\001 \001(\t\022\025\n\rD" +
-      "efaultDomain\030\002 \001(\t\022\020\n\010PlayRule\030\003 \001(\005\"r\n\036" +
-      "VodAddDomainToSchedulerRequest\022\021\n\tSpaceN" +
-      "ame\030\001 \001(\t\022\022\n\nDomainType\030\002 \001(\t\022\016\n\006Domain\030" +
-      "\003 \001(\t\022\031\n\021SourceStationType\030\004 \001(\005\"w\n#VodR" +
-      "emoveDomainFromSchedulerRequest\022\021\n\tSpace" +
-      "Name\030\001 \001(\t\022\022\n\nDomainType\030\002 \001(\t\022\016\n\006Domain" +
-      "\030\003 \001(\t\022\031\n\021SourceStationType\030\004 \001(\005\"w\n\024Vod" +
-      "ListDomainRequest\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\n" +
-      "DomainType\030\002 \001(\t\022\031\n\021SourceStationType\030\003 " +
-      "\001(\005\022\016\n\006Offset\030\004 \001(\005\022\r\n\005Limit\030\005 \001(\005\"O\n\036Vo" +
-      "dCreateCdnRefreshTaskRequest\022\021\n\tSpaceNam" +
-      "e\030\001 \001(\t\022\014\n\004Urls\030\002 \001(\t\022\014\n\004Type\030\003 \001(\t\"A\n\036V" +
-      "odCreateCdnPreloadTaskRequest\022\021\n\tSpaceNa" +
-      "me\030\001 \001(\t\022\014\n\004Urls\030\002 \001(\t\"\302\001\n\026VodListCdnTas" +
-      "ksRequest\022\021\n\tSpaceName\030\001 \001(\t\022\016\n\006TaskId\030\002" +
-      " \001(\t\022\022\n\nDomainName\030\003 \001(\t\022\020\n\010TaskType\030\004 \001" +
-      "(\t\022\016\n\006Status\030\005 \001(\t\022\026\n\016StartTimestamp\030\006 \001" +
-      "(\005\022\024\n\014EndTimestamp\030\007 \001(\005\022\017\n\007PageNum\030\010 \001(" +
-      "\005\022\020\n\010PageSize\030\t \001(\005\"n\n\032VodListCdnAccessL" +
-      "ogRequest\022\017\n\007Domains\030\001 \001(\t\022\026\n\016StartTimes" +
-      "tamp\030\002 \001(\005\022\024\n\014EndTimestamp\030\003 \001(\005\022\021\n\tSpac" +
-      "eName\030\004 \001(\t\"p\n\035VodListCdnTopAccessUrlReq" +
-      "uest\022\017\n\007Domains\030\001 \001(\t\022\026\n\016StartTimestamp\030" +
-      "\002 \001(\005\022\024\n\014EndTimestamp\030\003 \001(\005\022\020\n\010SortType\030" +
-      "\004 \001(\t\"{\n\032VodListCdnTopAccessRequest\022\017\n\007D" +
-      "omains\030\001 \001(\t\022\026\n\016StartTimestamp\030\002 \001(\005\022\024\n\014" +
-      "EndTimestamp\030\003 \001(\005\022\020\n\010SortType\030\004 \001(\t\022\014\n\004" +
-      "Item\030\005 \001(\t\"\234\001\n(VodDescribeVodDomainBandw" +
-      "idthDataRequest\022\022\n\nDomainList\030\001 \001(\t\022\021\n\tS" +
-      "tartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013Aggre" +
-      "gation\030\004 \001(\005\022\025\n\rBandwidthType\030\005 \001(\t\022\014\n\004A" +
-      "rea\030\006 \001(\t\"\234\002\n\032VodListCdnUsageDataRequest" +
-      "\022\017\n\007Domains\030\001 \001(\t\022\020\n\010Interval\030\002 \001(\t\022\026\n\016S" +
-      "tartTimestamp\030\003 \001(\003\022\024\n\014EndTimestamp\030\004 \001(" +
-      "\003\022\020\n\010DataType\030\005 \001(\t\022\016\n\006Metric\030\006 \001(\t\022\022\n\nN" +
-      "eedDetail\030\007 \001(\010\022\014\n\004Area\030\010 \001(\t\022\016\n\006Region\030" +
-      "\t \001(\t\022\013\n\003Isp\030\n \001(\t\022\020\n\010Protocol\030\013 \001(\t\022\021\n\t" +
-      "IpVersion\030\014 \001(\t\022\025\n\rBillingRegion\030\r \001(\t\022\020" +
-      "\n\010TimeZone\030\016 \001(\t\"V\n VodListCdnUsageDataD" +
-      "etailRequest\022\016\n\006Domain\030\001 \001(\t\022\021\n\tStartTim" +
-      "e\030\002 \001(\003\022\017\n\007EndTime\030\003 \001(\003\"\266\001\n\033VodListCdnS" +
-      "tatusDataRequest\022\017\n\007Domains\030\001 \001(\t\022\020\n\010Int" +
-      "erval\030\002 \001(\t\022\026\n\016StartTimestamp\030\003 \001(\003\022\024\n\014E" +
-      "ndTimestamp\030\004 \001(\003\022\020\n\010DataType\030\005 \001(\t\022\016\n\006M" +
-      "etric\030\006 \001(\t\022\022\n\nNeedDetail\030\007 \001(\010\022\020\n\010TimeZ" +
-      "one\030\010 \001(\t\"W\n!VodListCdnStatusDataDetailR" +
-      "equest\022\016\n\006Domain\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(" +
-      "\003\022\017\n\007EndTime\030\003 \001(\003\"\'\n\030VodDescribeIPInfoR" +
-      "equest\022\013\n\003Ips\030\001 \001(\t\"\242\001\n\027VodListCdnPvData" +
-      "Request\022\017\n\007Domains\030\001 \001(\t\022\020\n\010Interval\030\002 \001" +
-      "(\t\022\026\n\016StartTimestamp\030\003 \001(\003\022\024\n\014EndTimesta" +
-      "mp\030\004 \001(\003\022\020\n\010DataType\030\005 \001(\t\022\022\n\nNeedDetail" +
-      "\030\006 \001(\010\022\020\n\010TimeZone\030\007 \001(\t\"\223\001\n\034VodListCdnH" +
-      "itrateDataRequest\022\017\n\007Domains\030\001 \001(\t\022\020\n\010In" +
-      "terval\030\002 \001(\t\022\026\n\016StartTimestamp\030\003 \001(\003\022\024\n\014" +
-      "EndTimestamp\030\004 \001(\003\022\016\n\006Metric\030\005 \001(\t\022\022\n\nNe" +
-      "edDetail\030\006 \001(\010\"\212\001\n&VodDescribeVodDomainT" +
-      "rafficDataRequest\022\022\n\nDomainList\030\001 \001(\t\022\021\n" +
-      "\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013Agg" +
-      "regation\030\004 \001(\005\022\023\n\013TrafficType\030\005 \001(\t\"A\n\032V" +
-      "odSubmitBlockTasksRequest\022\020\n\010FileUrls\030\001 " +
-      "\001(\t\022\021\n\tOperation\030\002 \001(\t\"\266\001\n\036VodGetContent" +
-      "BlockTasksRequest\022\013\n\003Url\030\001 \001(\t\022\016\n\006Domain" +
-      "\030\002 \001(\t\022\016\n\006TaskID\030\003 \001(\t\022\020\n\010TaskType\030\004 \001(\t" +
-      "\022\016\n\006Status\030\005 \001(\t\022\021\n\tStartTime\030\006 \001(\003\022\017\n\007E" +
-      "ndTime\030\007 \001(\003\022\017\n\007PageNum\030\010 \001(\003\022\020\n\010PageSiz" +
-      "e\030\t \001(\003\"\373\001\n\030VodCreateDomainV2Request\022\021\n\t" +
-      "SpaceName\030\001 \001(\t\022\022\n\nDomainType\030\002 \001(\t\022\016\n\006D" +
-      "omain\030\003 \001(\t\022\031\n\021SourceStationType\030\005 \001(\005\022 " +
-      "\n\030SourceStationAddressType\030\006 \001(\005\022\014\n\004Area" +
-      "\030\010 \001(\t\022\022\n\nBucketName\030\t \001(\t\022;\n\006Origin\030\013 \003" +
-      "(\0132+.Byteplus.Vod.Models.Business.CdnOri" +
-      "ginRule\022\014\n\004Host\030\020 \001(\t\"g\n\036VodUpdateDomain" +
-      "ExpireV2Request\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nDo" +
-      "mainType\030\002 \001(\t\022\016\n\006Domain\030\003 \001(\t\022\016\n\006Expire" +
-      "\030\004 \001(\005\"\217\001\n\"VodUpdateDomainAuthConfigV2Re" +
+      "\003\022\026\n\016Classification\030\003 \001(\t\"R\n#VodDeleteVi" +
+      "deoClassificationRequest\022\021\n\tSpaceName\030\001 " +
+      "\001(\t\022\030\n\020ClassificationId\030\002 \001(\003\"Q\n\"VodList" +
+      "VideoClassificationsRequest\022\021\n\tSpaceName" +
+      "\030\001 \001(\t\022\030\n\020ClassificationId\030\002 \001(\003\"&\n\027VodL" +
+      "istSnapshotsRequest\022\013\n\003Vid\030\001 \001(\t\"Z\n\025VodG" +
+      "etFileListRequest\022\021\n\tSpaceName\030\001 \001(\t\022\016\n\006" +
+      "Prefix\030\002 \001(\t\022\r\n\005Limit\030\003 \001(\t\022\017\n\007Starter\030\004" +
+      " \001(\t\"\255\001\n\026VodGetFileInfosRequest\022\021\n\tSpace" +
+      "Name\030\001 \001(\t\022\030\n\020EncodedFileNames\030\002 \001(\t\022\022\n\n" +
+      "BucketName\030\003 \001(\t\022\027\n\017NeedDownloadUrl\030\004 \001(" +
+      "\010\022\036\n\026DownloadUrlNetworkType\030\005 \001(\t\022\031\n\021Dow" +
+      "nloadUrlExpire\030\006 \001(\003\"-\n\036VodExtractMediaM" +
+      "etaTaskRequest\022\013\n\003Vid\030\001 \001(\t\"\212\002\n\027VodStart" +
+      "WorkflowRequest\022\013\n\003Vid\030\001 \001(\t\022\022\n\nTemplate" +
+      "Id\030\002 \001(\t\022;\n\005Input\030\003 \001(\0132,.Byteplus.Vod.M" +
+      "odels.Business.WorkflowParams\022\020\n\010Priorit" +
+      "y\030\004 \001(\005\022\024\n\014CallbackArgs\030\005 \001(\t\022\031\n\021EnableL" +
+      "owPriority\030\006 \001(\010\022:\n\tDirectUrl\030\007 \001(\0132\'.By" +
+      "teplus.Vod.Models.Business.DirectUrl\022\022\n\n" +
+      "TaskListId\030\010 \001(\t\"D\n!VodRetrieveTranscode" +
+      "ResultRequest\022\013\n\003Vid\030\001 \001(\t\022\022\n\nResultType" +
+      "\030\002 \001(\t\"\237\002\n\037VodListWorkflowExecutionReque" +
+      "st\022\r\n\005RunId\030\001 \001(\t\022\013\n\003Vid\030\002 \001(\t\022\021\n\tSpaceN" +
+      "ame\030\003 \001(\t\022\022\n\nTemplateId\030\004 \001(\t\022\022\n\nTaskLis" +
+      "tId\030\005 \001(\t\022\031\n\021EnableLowPriority\030\006 \001(\t\022\021\n\t" +
+      "JobSource\030\007 \001(\t\022\016\n\006Status\030\010 \001(\t\022\021\n\tStart" +
+      "Time\030\t \001(\t\022\017\n\007EndTime\030\n \001(\t\022\020\n\010PageSize\030" +
+      "\013 \001(\t\022\016\n\006Offset\030\014 \001(\t\022\022\n\nOrderByKey\030\r \001(" +
+      "\t\022\r\n\005Order\030\016 \001(\t\"5\n$VodGetWorkflowExecut" +
+      "ionDetailRequest\022\r\n\005RunId\030\001 \001(\t\",\n\033VodGe" +
+      "tWorkflowResultRequest\022\r\n\005RunId\030\001 \001(\t\"N\n" +
+      "$VodGetWorkflowExecutionStatusRequest\022\r\n" +
+      "\005RunId\030\001 \001(\t\022\027\n\017NeedTasksDetail\030\002 \001(\t\"\234\001" +
+      "\n#VodSubmitDirectEditTaskAsyncRequest\022\020\n" +
+      "\010Uploader\030\001 \001(\t\022\023\n\013Application\030\002 \001(\t\022\021\n\t" +
+      "EditParam\030\004 \001(\014\022\020\n\010Priority\030\005 \001(\005\022\023\n\013Cal" +
+      "lbackUri\030\006 \001(\t\022\024\n\014CallbackArgs\030\007 \001(\t\"/\n\035" +
+      "VodGetDirectEditResultRequest\022\016\n\006ReqIds\030" +
+      "\001 \003(\t\"0\n\037VodGetDirectEditProgressRequest" +
+      "\022\r\n\005ReqId\030\001 \001(\t\"v\n\025VodCreateSpaceRequest" +
+      "\022\021\n\tSpaceName\030\001 \001(\t\022\023\n\013ProjectName\030\002 \001(\t" +
+      "\022\023\n\013Description\030\003 \001(\t\022\016\n\006Region\030\004 \001(\t\022\020\n" +
+      "\010UserName\030\005 \001(\t\"-\n\030VodGetSpaceDetailRequ" +
+      "est\022\021\n\tSpaceName\030\001 \001(\t\"I\n\023VodListSpaceRe" +
+      "quest\022\016\n\006Offset\030\001 \001(\001\022\r\n\005Limit\030\002 \001(\001\022\023\n\013" +
+      "ProjectName\030\003 \001(\t\"?\n\025VodUpdateSpaceReque" +
+      "st\022\021\n\tSpaceName\030\001 \001(\t\022\023\n\013Description\030\004 \001" +
+      "(\t\"^\n!VodUpdateSpaceUploadConfigRequest\022" +
+      "\021\n\tSpaceName\030\001 \001(\t\022\021\n\tConfigKey\030\002 \001(\t\022\023\n" +
+      "\013ConfigValue\030\003 \001(\t\"\201\001\n%VodDescribeVodSpa" +
+      "ceStorageDataRequest\022\021\n\tSpaceList\030\001 \001(\t\022" +
+      "\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013A" +
+      "ggregation\030\004 \001(\005\022\014\n\004Type\030\005 \001(\t\"i\n\025VodSta" +
+      "rtDomainRequest\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nDo" +
+      "mainType\030\002 \001(\t\022\016\n\006Domain\030\003 \001(\t\022\031\n\021Source" +
+      "StationType\030\004 \001(\005\"h\n\024VodStopDomainReques" +
+      "t\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nDomainType\030\002 \001(\t" +
+      "\022\016\n\006Domain\030\003 \001(\t\022\031\n\021SourceStationType\030\004 " +
+      "\001(\005\"c\n%VodUpdateDomainPlayRuleRequestReq" +
+      "uest\022\021\n\tSpaceName\030\001 \001(\t\022\025\n\rDefaultDomain" +
+      "\030\002 \001(\t\022\020\n\010PlayRule\030\003 \001(\005\"r\n\036VodAddDomain" +
+      "ToSchedulerRequest\022\021\n\tSpaceName\030\001 \001(\t\022\022\n" +
+      "\nDomainType\030\002 \001(\t\022\016\n\006Domain\030\003 \001(\t\022\031\n\021Sou" +
+      "rceStationType\030\004 \001(\005\"w\n#VodRemoveDomainF" +
+      "romSchedulerRequest\022\021\n\tSpaceName\030\001 \001(\t\022\022" +
+      "\n\nDomainType\030\002 \001(\t\022\016\n\006Domain\030\003 \001(\t\022\031\n\021So" +
+      "urceStationType\030\004 \001(\005\"w\n\024VodListDomainRe" +
       "quest\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nDomainType\030\002" +
-      " \001(\t\022\016\n\006Domain\030\003 \001(\t\022\017\n\007MainKey\030\004 \001(\t\022\021\n" +
-      "\tBackupKey\030\005 \001(\t\022\016\n\006Status\030\006 \001(\t\"\204\001\n\037Add" +
-      "OrUpdateCertificateV2Request\022\021\n\tSpaceNam" +
-      "e\030\001 \001(\t\022\016\n\006Domain\030\002 \001(\t\022\022\n\nDomainType\030\003 " +
-      "\001(\t\022\025\n\rCertificateId\030\004 \001(\t\022\023\n\013HttpsStatu" +
-      "s\030\005 \001(\t\"X\n!VodAddCallbackSubscriptionReq" +
-      "uest\022\021\n\tSpaceName\030\001 \001(\t\022\013\n\003Url\030\002 \001(\t\022\023\n\013" +
-      "ContentType\030\003 \001(\t\"h\n\032VodSetCallbackEvent" +
-      "Request\022\021\n\tSpaceName\030\001 \001(\t\022\016\n\006Events\030\002 \001" +
-      "(\t\022\023\n\013AuthEnabled\030\003 \001(\t\022\022\n\nPrivateKey\030\004 " +
-      "\001(\t\"\364\001\n&VodGetSmartStrategyLitePlayInfoR" +
-      "equest\022\017\n\007PlayUrl\030\001 \001(\t\022\016\n\006Format\030\002 \001(\t\022" +
-      "\r\n\005Codec\030\003 \001(\t\022\022\n\nDefinition\030\004 \001(\t\022\020\n\010Fi" +
-      "leType\030\005 \001(\t\022\020\n\010LogoType\030\006 \001(\t\022\013\n\003Ssl\030\007 " +
-      "\001(\t\022\022\n\nNeedThumbs\030\010 \001(\t\022\027\n\017NeedBarrageMa" +
-      "sk\030\t \001(\t\022\021\n\tUnionInfo\030\n \001(\t\022\025\n\rHDRDefini" +
-      "tion\030\013 \001(\t\"%\n\024VodGetAppInfoRequest\022\r\n\005Ap" +
-      "pId\030\001 \001(\004\"\320\001\n$DescribeVodSpaceTranscodeD" +
-      "ataRequest\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTi" +
-      "me\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\025\n\rTranscodeTy" +
-      "pe\030\004 \001(\t\022\025\n\rSpecification\030\005 \001(\t\022\025\n\rTaskS" +
-      "tageList\030\006 \001(\t\022\023\n\013Aggregation\030\007 \001(\003\022\027\n\017D" +
-      "etailFieldList\030\010 \001(\t\"\266\001\n#DescribeVodSpac" +
-      "eAIStatisDataRequest\022\021\n\tSpaceList\030\001 \001(\t\022" +
-      "\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013M" +
-      "ediaAiType\030\004 \001(\t\022\025\n\rTaskStageList\030\005 \001(\t\022" +
-      "\023\n\013Aggregation\030\006 \001(\003\022\027\n\017DetailFieldList\030" +
-      "\007 \001(\t\"\275\001\n)DescribeVodSpaceSubtitleStatis" +
-      "DataRequest\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartT" +
-      "ime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\024\n\014SubtitleTy" +
-      "pe\030\004 \001(\t\022\025\n\rTaskStageList\030\005 \001(\t\022\023\n\013Aggre" +
-      "gation\030\006 \001(\003\022\027\n\017DetailFieldList\030\007 \001(\t\"\271\001" +
-      "\n\'DescribeVodSpaceDetectStatisDataReques" +
-      "t\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022" +
-      "\017\n\007EndTime\030\003 \001(\t\022\022\n\nDetectType\030\004 \001(\t\022\025\n\r" +
+      " \001(\t\022\031\n\021SourceStationType\030\003 \001(\005\022\016\n\006Offse" +
+      "t\030\004 \001(\005\022\r\n\005Limit\030\005 \001(\005\"O\n\036VodCreateCdnRe" +
+      "freshTaskRequest\022\021\n\tSpaceName\030\001 \001(\t\022\014\n\004U" +
+      "rls\030\002 \001(\t\022\014\n\004Type\030\003 \001(\t\"A\n\036VodCreateCdnP" +
+      "reloadTaskRequest\022\021\n\tSpaceName\030\001 \001(\t\022\014\n\004" +
+      "Urls\030\002 \001(\t\"\302\001\n\026VodListCdnTasksRequest\022\021\n" +
+      "\tSpaceName\030\001 \001(\t\022\016\n\006TaskId\030\002 \001(\t\022\022\n\nDoma" +
+      "inName\030\003 \001(\t\022\020\n\010TaskType\030\004 \001(\t\022\016\n\006Status" +
+      "\030\005 \001(\t\022\026\n\016StartTimestamp\030\006 \001(\005\022\024\n\014EndTim" +
+      "estamp\030\007 \001(\005\022\017\n\007PageNum\030\010 \001(\005\022\020\n\010PageSiz" +
+      "e\030\t \001(\005\"n\n\032VodListCdnAccessLogRequest\022\017\n" +
+      "\007Domains\030\001 \001(\t\022\026\n\016StartTimestamp\030\002 \001(\005\022\024" +
+      "\n\014EndTimestamp\030\003 \001(\005\022\021\n\tSpaceName\030\004 \001(\t\"" +
+      "p\n\035VodListCdnTopAccessUrlRequest\022\017\n\007Doma" +
+      "ins\030\001 \001(\t\022\026\n\016StartTimestamp\030\002 \001(\005\022\024\n\014End" +
+      "Timestamp\030\003 \001(\005\022\020\n\010SortType\030\004 \001(\t\"{\n\032Vod" +
+      "ListCdnTopAccessRequest\022\017\n\007Domains\030\001 \001(\t" +
+      "\022\026\n\016StartTimestamp\030\002 \001(\005\022\024\n\014EndTimestamp" +
+      "\030\003 \001(\005\022\020\n\010SortType\030\004 \001(\t\022\014\n\004Item\030\005 \001(\t\"\234" +
+      "\001\n(VodDescribeVodDomainBandwidthDataRequ" +
+      "est\022\022\n\nDomainList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001" +
+      "(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013Aggregation\030\004 \001(\005" +
+      "\022\025\n\rBandwidthType\030\005 \001(\t\022\014\n\004Area\030\006 \001(\t\"\234\002" +
+      "\n\032VodListCdnUsageDataRequest\022\017\n\007Domains\030" +
+      "\001 \001(\t\022\020\n\010Interval\030\002 \001(\t\022\026\n\016StartTimestam" +
+      "p\030\003 \001(\003\022\024\n\014EndTimestamp\030\004 \001(\003\022\020\n\010DataTyp" +
+      "e\030\005 \001(\t\022\016\n\006Metric\030\006 \001(\t\022\022\n\nNeedDetail\030\007 " +
+      "\001(\010\022\014\n\004Area\030\010 \001(\t\022\016\n\006Region\030\t \001(\t\022\013\n\003Isp" +
+      "\030\n \001(\t\022\020\n\010Protocol\030\013 \001(\t\022\021\n\tIpVersion\030\014 " +
+      "\001(\t\022\025\n\rBillingRegion\030\r \001(\t\022\020\n\010TimeZone\030\016" +
+      " \001(\t\"V\n VodListCdnUsageDataDetailRequest" +
+      "\022\016\n\006Domain\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\003\022\017\n\007E" +
+      "ndTime\030\003 \001(\003\"\266\001\n\033VodListCdnStatusDataReq" +
+      "uest\022\017\n\007Domains\030\001 \001(\t\022\020\n\010Interval\030\002 \001(\t\022" +
+      "\026\n\016StartTimestamp\030\003 \001(\003\022\024\n\014EndTimestamp\030" +
+      "\004 \001(\003\022\020\n\010DataType\030\005 \001(\t\022\016\n\006Metric\030\006 \001(\t\022" +
+      "\022\n\nNeedDetail\030\007 \001(\010\022\020\n\010TimeZone\030\010 \001(\t\"W\n" +
+      "!VodListCdnStatusDataDetailRequest\022\016\n\006Do" +
+      "main\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\003\022\017\n\007EndTime" +
+      "\030\003 \001(\003\"\'\n\030VodDescribeIPInfoRequest\022\013\n\003Ip" +
+      "s\030\001 \001(\t\"\242\001\n\027VodListCdnPvDataRequest\022\017\n\007D" +
+      "omains\030\001 \001(\t\022\020\n\010Interval\030\002 \001(\t\022\026\n\016StartT" +
+      "imestamp\030\003 \001(\003\022\024\n\014EndTimestamp\030\004 \001(\003\022\020\n\010" +
+      "DataType\030\005 \001(\t\022\022\n\nNeedDetail\030\006 \001(\010\022\020\n\010Ti" +
+      "meZone\030\007 \001(\t\"\223\001\n\034VodListCdnHitrateDataRe" +
+      "quest\022\017\n\007Domains\030\001 \001(\t\022\020\n\010Interval\030\002 \001(\t" +
+      "\022\026\n\016StartTimestamp\030\003 \001(\003\022\024\n\014EndTimestamp" +
+      "\030\004 \001(\003\022\016\n\006Metric\030\005 \001(\t\022\022\n\nNeedDetail\030\006 \001" +
+      "(\010\"\212\001\n&VodDescribeVodDomainTrafficDataRe" +
+      "quest\022\022\n\nDomainList\030\001 \001(\t\022\021\n\tStartTime\030\002" +
+      " \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013Aggregation\030\004 \001" +
+      "(\005\022\023\n\013TrafficType\030\005 \001(\t\"A\n\032VodSubmitBloc" +
+      "kTasksRequest\022\020\n\010FileUrls\030\001 \001(\t\022\021\n\tOpera" +
+      "tion\030\002 \001(\t\"\266\001\n\036VodGetContentBlockTasksRe" +
+      "quest\022\013\n\003Url\030\001 \001(\t\022\016\n\006Domain\030\002 \001(\t\022\016\n\006Ta" +
+      "skID\030\003 \001(\t\022\020\n\010TaskType\030\004 \001(\t\022\016\n\006Status\030\005" +
+      " \001(\t\022\021\n\tStartTime\030\006 \001(\003\022\017\n\007EndTime\030\007 \001(\003" +
+      "\022\017\n\007PageNum\030\010 \001(\003\022\020\n\010PageSize\030\t \001(\003\"\373\001\n\030" +
+      "VodCreateDomainV2Request\022\021\n\tSpaceName\030\001 " +
+      "\001(\t\022\022\n\nDomainType\030\002 \001(\t\022\016\n\006Domain\030\003 \001(\t\022" +
+      "\031\n\021SourceStationType\030\005 \001(\005\022 \n\030SourceStat" +
+      "ionAddressType\030\006 \001(\005\022\014\n\004Area\030\010 \001(\t\022\022\n\nBu" +
+      "cketName\030\t \001(\t\022;\n\006Origin\030\013 \003(\0132+.Byteplu" +
+      "s.Vod.Models.Business.CdnOriginRule\022\014\n\004H" +
+      "ost\030\020 \001(\t\"g\n\036VodUpdateDomainExpireV2Requ" +
+      "est\022\021\n\tSpaceName\030\001 \001(\t\022\022\n\nDomainType\030\002 \001" +
+      "(\t\022\016\n\006Domain\030\003 \001(\t\022\016\n\006Expire\030\004 \001(\005\"\217\001\n\"V" +
+      "odUpdateDomainAuthConfigV2Request\022\021\n\tSpa" +
+      "ceName\030\001 \001(\t\022\022\n\nDomainType\030\002 \001(\t\022\016\n\006Doma" +
+      "in\030\003 \001(\t\022\017\n\007MainKey\030\004 \001(\t\022\021\n\tBackupKey\030\005" +
+      " \001(\t\022\016\n\006Status\030\006 \001(\t\"\204\001\n\037AddOrUpdateCert" +
+      "ificateV2Request\022\021\n\tSpaceName\030\001 \001(\t\022\016\n\006D" +
+      "omain\030\002 \001(\t\022\022\n\nDomainType\030\003 \001(\t\022\025\n\rCerti" +
+      "ficateId\030\004 \001(\t\022\023\n\013HttpsStatus\030\005 \001(\t\"X\n!V" +
+      "odAddCallbackSubscriptionRequest\022\021\n\tSpac" +
+      "eName\030\001 \001(\t\022\013\n\003Url\030\002 \001(\t\022\023\n\013ContentType\030" +
+      "\003 \001(\t\"h\n\032VodSetCallbackEventRequest\022\021\n\tS" +
+      "paceName\030\001 \001(\t\022\016\n\006Events\030\002 \001(\t\022\023\n\013AuthEn" +
+      "abled\030\003 \001(\t\022\022\n\nPrivateKey\030\004 \001(\t\"\364\001\n&VodG" +
+      "etSmartStrategyLitePlayInfoRequest\022\017\n\007Pl" +
+      "ayUrl\030\001 \001(\t\022\016\n\006Format\030\002 \001(\t\022\r\n\005Codec\030\003 \001" +
+      "(\t\022\022\n\nDefinition\030\004 \001(\t\022\020\n\010FileType\030\005 \001(\t" +
+      "\022\020\n\010LogoType\030\006 \001(\t\022\013\n\003Ssl\030\007 \001(\t\022\022\n\nNeedT" +
+      "humbs\030\010 \001(\t\022\027\n\017NeedBarrageMask\030\t \001(\t\022\021\n\t" +
+      "UnionInfo\030\n \001(\t\022\025\n\rHDRDefinition\030\013 \001(\t\"%" +
+      "\n\024VodGetAppInfoRequest\022\r\n\005AppId\030\001 \001(\004\"\320\001" +
+      "\n$DescribeVodSpaceTranscodeDataRequest\022\021" +
+      "\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007" +
+      "EndTime\030\003 \001(\t\022\025\n\rTranscodeType\030\004 \001(\t\022\025\n\r" +
+      "Specification\030\005 \001(\t\022\025\n\rTaskStageList\030\006 \001" +
+      "(\t\022\023\n\013Aggregation\030\007 \001(\003\022\027\n\017DetailFieldLi" +
+      "st\030\010 \001(\t\"\266\001\n#DescribeVodSpaceAIStatisDat" +
+      "aRequest\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTime" +
+      "\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\023\n\013MediaAiType\030\004" +
+      " \001(\t\022\025\n\rTaskStageList\030\005 \001(\t\022\023\n\013Aggregati" +
+      "on\030\006 \001(\003\022\027\n\017DetailFieldList\030\007 \001(\t\"\275\001\n)De" +
+      "scribeVodSpaceSubtitleStatisDataRequest\022" +
+      "\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n" +
+      "\007EndTime\030\003 \001(\t\022\024\n\014SubtitleType\030\004 \001(\t\022\025\n\r" +
       "TaskStageList\030\005 \001(\t\022\023\n\013Aggregation\030\006 \001(\003" +
-      "\022\027\n\017DetailFieldList\030\007 \001(\t\"\262\001\n\036DescribeVo" +
-      "dSnapshotDataRequest\022\021\n\tSpaceList\030\001 \001(\t\022" +
-      "\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\024\n\014S" +
-      "napshotType\030\004 \001(\t\022\025\n\rTaskStageList\030\005 \001(\t" +
-      "\022\023\n\013Aggregation\030\006 \001(\003\022\027\n\017DetailFieldList" +
-      "\030\007 \001(\t\"\221\001\n)DescribeVodSpaceWorkflowDetai" +
-      "lDataRequest\022\016\n\006Region\030\001 \001(\t\022\r\n\005Space\030\002 " +
-      "\001(\t\022\021\n\tStartTime\030\003 \001(\t\022\017\n\007EndTime\030\004 \001(\t\022" +
-      "\020\n\010PageSize\030\005 \001(\003\022\017\n\007PageNum\030\006 \001(\003\"\215\001\n%D" +
-      "escribeVodSpaceEditDetailDataRequest\022\016\n\006" +
-      "Region\030\001 \001(\t\022\r\n\005Space\030\002 \001(\t\022\021\n\tStartTime" +
-      "\030\003 \001(\t\022\017\n\007EndTime\030\004 \001(\t\022\020\n\010PageSize\030\005 \001(" +
-      "\003\022\017\n\007PageNum\030\006 \001(\003\"_\n%DescribeVodPlayFil" +
-      "eLogByDomainRequest\022\021\n\tStartTime\030\001 \001(\t\022\017" +
-      "\n\007EndTime\030\002 \001(\t\022\022\n\nDomainList\030\003 \001(\t\"]\n$D" +
-      "escribeVodSpaceStorageDataFDRequest\022\021\n\tS" +
-      "paceList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007End" +
-      "Time\030\003 \001(\t\"\261\001\n\"DescribeVodEnhanceImageDa" +
-      "taRequest\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTim" +
-      "e\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\024\n\014TaskTypeList" +
-      "\030\004 \001(\t\022\025\n\rTaskStageList\030\005 \001(\t\022\023\n\013Aggrega" +
-      "tion\030\006 \001(\003\022\022\n\nRegionList\030\007 \001(\t\"{\n\"Descri" +
-      "beVodPlayedStatisDataRequest\022\r\n\005Space\030\001 " +
-      "\001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022" +
-      "\017\n\007VidList\030\004 \001(\t\022\021\n\tOrderType\030\005 \001(\t\"|\n&D" +
-      "escribeVodMostPlayedStatisDataRequest\022\r\n" +
-      "\005Space\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTi" +
-      "me\030\003 \001(\t\022\021\n\tOrderType\030\004 \001(\t\022\014\n\004TopN\030\005 \001(" +
-      "\003\"\237\001\n#DescribeVodRealtimeMediaDataReques" +
-      "t\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022" +
-      "\017\n\007EndTime\030\003 \001(\t\022\023\n\013ProcessType\030\004 \001(\t\022\023\n" +
-      "\013Aggregation\030\005 \001(\003\022\027\n\017DetailFieldList\030\006 " +
-      "\001(\t\"A\n\036VodSubmitBlockMediaTaskRequest\022\021\n" +
-      "\tSpaceName\030\001 \001(\t\022\014\n\004Vids\030\002 \001(\t\"C\n VodSub" +
-      "mitUnblockMediaTaskRequest\022\021\n\tSpaceName\030" +
-      "\001 \001(\t\022\014\n\004Vids\030\002 \001(\t\"B\n\037VodQueryMediaBloc" +
-      "kStatusRequest\022\021\n\tSpaceName\030\001 \001(\t\022\014\n\004Vid" +
-      "s\030\002 \001(\t\"\260\001\n\030VodCreatePlaylistRequest\022\021\n\t" +
-      "SpaceName\030\001 \001(\t\022\014\n\004Name\030\002 \001(\t\022\016\n\006Format\030" +
-      "\003 \001(\t\022\r\n\005Codec\030\004 \001(\t\022\022\n\nDefinition\030\005 \001(\t" +
-      "\022\014\n\004Vids\030\006 \001(\t\022\021\n\tStartTime\030\007 \001(\t\022\017\n\007End" +
-      "Time\030\010 \001(\t\022\016\n\006Cycles\030\t \001(\t\"e\n\026VodGetPlay" +
-      "listsRequest\022\021\n\tSpaceName\030\001 \001(\t\022\013\n\003Ids\030\002" +
-      " \001(\t\022\014\n\004Name\030\003 \001(\t\022\r\n\005Limit\030\004 \001(\r\022\016\n\006Off" +
-      "set\030\005 \001(\r\"\254\003\n\030VodUpdatePlaylistRequest\022\021" +
-      "\n\tSpaceName\030\001 \001(\t\022\n\n\002Id\030\002 \001(\t\022*\n\004Name\030\003 " +
-      "\001(\0132\034.google.protobuf.StringValue\022,\n\006For" +
-      "mat\030\004 \001(\0132\034.google.protobuf.StringValue\022" +
-      "+\n\005Codec\030\005 \001(\0132\034.google.protobuf.StringV" +
-      "alue\0220\n\nDefinition\030\006 \001(\0132\034.google.protob" +
-      "uf.StringValue\022*\n\004Vids\030\007 \001(\0132\034.google.pr" +
-      "otobuf.StringValue\022/\n\tStartTime\030\010 \001(\0132\034." +
-      "google.protobuf.StringValue\022-\n\007EndTime\030\t" +
-      " \001(\0132\034.google.protobuf.StringValue\022,\n\006Cy" +
-      "cles\030\n \001(\0132\034.google.protobuf.StringValue" +
-      "\"9\n\030VodDeletePlaylistRequest\022\021\n\tSpaceNam" +
-      "e\030\001 \001(\t\022\n\n\002Id\030\002 \001(\t\"B\n\035VodSetIntertrustA" +
-      "piKeyRequest\022\021\n\tSpaceName\030\001 \001(\t\022\016\n\006ApiKe" +
-      "y\030\002 \001(\t\"2\n\035VodGetIntertrustApiKeyRequest" +
-      "\022\021\n\tSpaceName\030\001 \001(\t\"5\n VodDeleteIntertru" +
-      "stApiKeyRequest\022\021\n\tSpaceName\030\001 \001(\t\"\261\001\n\035V" +
-      "odSetFairPlayCertInfoRequest\022\021\n\tSpaceNam" +
-      "e\030\001 \001(\t\022\020\n\010CertName\030\002 \001(\t\022\020\n\010CertFile\030\003 " +
-      "\001(\t\022\016\n\006PkFile\030\004 \001(\t\022\024\n\014CertFileName\030\005 \001(" +
-      "\t\022\022\n\nPkFileName\030\006 \001(\t\022\022\n\nPkPassword\030\007 \001(" +
-      "\t\022\013\n\003Ask\030\010 \001(\t\"2\n\035VodGetFairPlayCertInfo" +
-      "Request\022\021\n\tSpaceName\030\001 \001(\t\"5\n VodDeleteF" +
-      "airPlayCertInfoRequest\022\021\n\tSpaceName\030\001 \001(" +
-      "\t\"+\n\031VodGetFairPlayCertRequest\022\016\n\006CertId" +
-      "\030\001 \001(\t\"N\n\027VodGetDrmLicenseRequest\022\013\n\003Vid" +
-      "\030\001 \001(\t\022\013\n\003Kid\030\002 \001(\t\022\031\n\021ThirdPartyDrmType" +
-      "\030\003 \001(\t\"\235\001\n\032VodSetMirrorSrcRuleRequest\022\021\n" +
-      "\tSpaceName\030\001 \001(\t\022(\n\002Id\030\002 \001(\0132\034.google.pr" +
-      "otobuf.StringValue\022B\n\rMirrorSrcRule\030\003 \001(" +
-      "\0132+.Byteplus.Vod.Models.Business.MirrorS" +
-      "rcRule\">\n\035VodDeleteMirrorSrcRuleRequest\022" +
-      "\021\n\tSpaceName\030\001 \001(\t\022\n\n\002Id\030\002 \001(\t\"<\n\033VodLis" +
-      "tMirrorSrcRuleRequest\022\021\n\tSpaceName\030\001 \001(\t" +
-      "\022\n\n\002Id\030\002 \001(\t\"\030\n\026VodListProjectsRequest\"\343" +
-      "\001\n\032GetVodMediaPlayDataRequest\022\r\n\005AppID\030\001" +
-      " \001(\t\022\020\n\010Platform\030\002 \001(\t\022\021\n\tStartTime\030\003 \001(" +
-      "\t\022\017\n\007EndTime\030\004 \001(\t\022\023\n\013Granularity\030\005 \001(\005\022" +
-      "\017\n\007Metrics\030\006 \003(\t\022\022\n\nDimensions\030\007 \003(\t\022F\n\006" +
-      "Filter\030\010 \001(\01326.Byteplus.Vod.Models.Reque" +
-      "st.GetVodMediaPlayDataFilter\"\236\001\n\031GetVodM" +
-      "ediaPlayDataFilter\022\r\n\005Logic\030\001 \001(\t\022G\n\007Fil" +
-      "ters\030\002 \003(\01326.Byteplus.Vod.Models.Request" +
-      ".GetVodMediaPlayDataFilter\022\r\n\005Field\030\003 \001(" +
-      "\t\022\n\n\002Op\030\004 \001(\t\022\016\n\006Values\030\005 \003(\tB\324\001\n&com.by" +
-      "teplus.service.vod.model.requestB\nVodReq" +
-      "uestP\001ZFgithub.com/byteplus-sdk/byteplus" +
-      "-sdk-golang/service/vod/models/request\240\001",
-      "\001\330\001\001\312\002#Byteplus\\Service\\Vod\\Models\\Reque" +
-      "st\342\002\'Byteplus\\Service\\Vod\\Models\\GPBMeta" +
-      "datab\006proto3"
+      "\022\027\n\017DetailFieldList\030\007 \001(\t\"\271\001\n\'DescribeVo" +
+      "dSpaceDetectStatisDataRequest\022\021\n\tSpaceLi" +
+      "st\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003" +
+      " \001(\t\022\022\n\nDetectType\030\004 \001(\t\022\025\n\rTaskStageLis" +
+      "t\030\005 \001(\t\022\023\n\013Aggregation\030\006 \001(\003\022\027\n\017DetailFi" +
+      "eldList\030\007 \001(\t\"\262\001\n\036DescribeVodSnapshotDat" +
+      "aRequest\022\021\n\tSpaceList\030\001 \001(\t\022\021\n\tStartTime" +
+      "\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\024\n\014SnapshotType\030" +
+      "\004 \001(\t\022\025\n\rTaskStageList\030\005 \001(\t\022\023\n\013Aggregat" +
+      "ion\030\006 \001(\003\022\027\n\017DetailFieldList\030\007 \001(\t\"\221\001\n)D" +
+      "escribeVodSpaceWorkflowDetailDataRequest" +
+      "\022\016\n\006Region\030\001 \001(\t\022\r\n\005Space\030\002 \001(\t\022\021\n\tStart" +
+      "Time\030\003 \001(\t\022\017\n\007EndTime\030\004 \001(\t\022\020\n\010PageSize\030" +
+      "\005 \001(\003\022\017\n\007PageNum\030\006 \001(\003\"\215\001\n%DescribeVodSp" +
+      "aceEditDetailDataRequest\022\016\n\006Region\030\001 \001(\t" +
+      "\022\r\n\005Space\030\002 \001(\t\022\021\n\tStartTime\030\003 \001(\t\022\017\n\007En" +
+      "dTime\030\004 \001(\t\022\020\n\010PageSize\030\005 \001(\003\022\017\n\007PageNum" +
+      "\030\006 \001(\003\"_\n%DescribeVodPlayFileLogByDomain" +
+      "Request\022\021\n\tStartTime\030\001 \001(\t\022\017\n\007EndTime\030\002 " +
+      "\001(\t\022\022\n\nDomainList\030\003 \001(\t\"]\n$DescribeVodSp" +
+      "aceStorageDataFDRequest\022\021\n\tSpaceList\030\001 \001" +
+      "(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\"\261" +
+      "\001\n\"DescribeVodEnhanceImageDataRequest\022\021\n" +
+      "\tSpaceList\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007E" +
+      "ndTime\030\003 \001(\t\022\024\n\014TaskTypeList\030\004 \001(\t\022\025\n\rTa" +
+      "skStageList\030\005 \001(\t\022\023\n\013Aggregation\030\006 \001(\003\022\022" +
+      "\n\nRegionList\030\007 \001(\t\"{\n\"DescribeVodPlayedS" +
+      "tatisDataRequest\022\r\n\005Space\030\001 \001(\t\022\021\n\tStart" +
+      "Time\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\017\n\007VidList\030\004" +
+      " \001(\t\022\021\n\tOrderType\030\005 \001(\t\"|\n&DescribeVodMo" +
+      "stPlayedStatisDataRequest\022\r\n\005Space\030\001 \001(\t" +
+      "\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003 \001(\t\022\021\n\t" +
+      "OrderType\030\004 \001(\t\022\014\n\004TopN\030\005 \001(\003\"\237\001\n#Descri" +
+      "beVodRealtimeMediaDataRequest\022\021\n\tSpaceLi" +
+      "st\030\001 \001(\t\022\021\n\tStartTime\030\002 \001(\t\022\017\n\007EndTime\030\003" +
+      " \001(\t\022\023\n\013ProcessType\030\004 \001(\t\022\023\n\013Aggregation" +
+      "\030\005 \001(\003\022\027\n\017DetailFieldList\030\006 \001(\t\"A\n\036VodSu" +
+      "bmitBlockMediaTaskRequest\022\021\n\tSpaceName\030\001" +
+      " \001(\t\022\014\n\004Vids\030\002 \001(\t\"C\n VodSubmitUnblockMe" +
+      "diaTaskRequest\022\021\n\tSpaceName\030\001 \001(\t\022\014\n\004Vid" +
+      "s\030\002 \001(\t\"B\n\037VodQueryMediaBlockStatusReque" +
+      "st\022\021\n\tSpaceName\030\001 \001(\t\022\014\n\004Vids\030\002 \001(\t\"\260\001\n\030" +
+      "VodCreatePlaylistRequest\022\021\n\tSpaceName\030\001 " +
+      "\001(\t\022\014\n\004Name\030\002 \001(\t\022\016\n\006Format\030\003 \001(\t\022\r\n\005Cod" +
+      "ec\030\004 \001(\t\022\022\n\nDefinition\030\005 \001(\t\022\014\n\004Vids\030\006 \001" +
+      "(\t\022\021\n\tStartTime\030\007 \001(\t\022\017\n\007EndTime\030\010 \001(\t\022\016" +
+      "\n\006Cycles\030\t \001(\t\"e\n\026VodGetPlaylistsRequest" +
+      "\022\021\n\tSpaceName\030\001 \001(\t\022\013\n\003Ids\030\002 \001(\t\022\014\n\004Name" +
+      "\030\003 \001(\t\022\r\n\005Limit\030\004 \001(\r\022\016\n\006Offset\030\005 \001(\r\"\254\003" +
+      "\n\030VodUpdatePlaylistRequest\022\021\n\tSpaceName\030" +
+      "\001 \001(\t\022\n\n\002Id\030\002 \001(\t\022*\n\004Name\030\003 \001(\0132\034.google" +
+      ".protobuf.StringValue\022,\n\006Format\030\004 \001(\0132\034." +
+      "google.protobuf.StringValue\022+\n\005Codec\030\005 \001" +
+      "(\0132\034.google.protobuf.StringValue\0220\n\nDefi" +
+      "nition\030\006 \001(\0132\034.google.protobuf.StringVal" +
+      "ue\022*\n\004Vids\030\007 \001(\0132\034.google.protobuf.Strin" +
+      "gValue\022/\n\tStartTime\030\010 \001(\0132\034.google.proto" +
+      "buf.StringValue\022-\n\007EndTime\030\t \001(\0132\034.googl" +
+      "e.protobuf.StringValue\022,\n\006Cycles\030\n \001(\0132\034" +
+      ".google.protobuf.StringValue\"9\n\030VodDelet" +
+      "ePlaylistRequest\022\021\n\tSpaceName\030\001 \001(\t\022\n\n\002I" +
+      "d\030\002 \001(\t\"B\n\035VodSetIntertrustApiKeyRequest" +
+      "\022\021\n\tSpaceName\030\001 \001(\t\022\016\n\006ApiKey\030\002 \001(\t\"2\n\035V" +
+      "odGetIntertrustApiKeyRequest\022\021\n\tSpaceNam" +
+      "e\030\001 \001(\t\"5\n VodDeleteIntertrustApiKeyRequ" +
+      "est\022\021\n\tSpaceName\030\001 \001(\t\"\261\001\n\035VodSetFairPla" +
+      "yCertInfoRequest\022\021\n\tSpaceName\030\001 \001(\t\022\020\n\010C" +
+      "ertName\030\002 \001(\t\022\020\n\010CertFile\030\003 \001(\t\022\016\n\006PkFil" +
+      "e\030\004 \001(\t\022\024\n\014CertFileName\030\005 \001(\t\022\022\n\nPkFileN" +
+      "ame\030\006 \001(\t\022\022\n\nPkPassword\030\007 \001(\t\022\013\n\003Ask\030\010 \001" +
+      "(\t\"2\n\035VodGetFairPlayCertInfoRequest\022\021\n\tS" +
+      "paceName\030\001 \001(\t\"5\n VodDeleteFairPlayCertI" +
+      "nfoRequest\022\021\n\tSpaceName\030\001 \001(\t\"+\n\031VodGetF" +
+      "airPlayCertRequest\022\016\n\006CertId\030\001 \001(\t\"N\n\027Vo" +
+      "dGetDrmLicenseRequest\022\013\n\003Vid\030\001 \001(\t\022\013\n\003Ki" +
+      "d\030\002 \001(\t\022\031\n\021ThirdPartyDrmType\030\003 \001(\t\"\235\001\n\032V" +
+      "odSetMirrorSrcRuleRequest\022\021\n\tSpaceName\030\001" +
+      " \001(\t\022(\n\002Id\030\002 \001(\0132\034.google.protobuf.Strin" +
+      "gValue\022B\n\rMirrorSrcRule\030\003 \001(\0132+.Byteplus" +
+      ".Vod.Models.Business.MirrorSrcRule\">\n\035Vo" +
+      "dDeleteMirrorSrcRuleRequest\022\021\n\tSpaceName" +
+      "\030\001 \001(\t\022\n\n\002Id\030\002 \001(\t\"<\n\033VodListMirrorSrcRu" +
+      "leRequest\022\021\n\tSpaceName\030\001 \001(\t\022\n\n\002Id\030\002 \001(\t" +
+      "\"\030\n\026VodListProjectsRequest\"\343\001\n\032GetVodMed" +
+      "iaPlayDataRequest\022\r\n\005AppID\030\001 \001(\t\022\020\n\010Plat" +
+      "form\030\002 \001(\t\022\021\n\tStartTime\030\003 \001(\t\022\017\n\007EndTime" +
+      "\030\004 \001(\t\022\023\n\013Granularity\030\005 \001(\005\022\017\n\007Metrics\030\006" +
+      " \003(\t\022\022\n\nDimensions\030\007 \003(\t\022F\n\006Filter\030\010 \001(\013" +
+      "26.Byteplus.Vod.Models.Request.GetVodMed" +
+      "iaPlayDataFilter\"\236\001\n\031GetVodMediaPlayData" +
+      "Filter\022\r\n\005Logic\030\001 \001(\t\022G\n\007Filters\030\002 \003(\01326" +
+      ".Byteplus.Vod.Models.Request.GetVodMedia" +
+      "PlayDataFilter\022\r\n\005Field\030\003 \001(\t\022\n\n\002Op\030\004 \001(" +
+      "\t\022\016\n\006Values\030\005 \003(\tB\324\001\n&com.byteplus.servi",
+      "ce.vod.model.requestB\nVodRequestP\001ZFgith" +
+      "ub.com/byteplus-sdk/byteplus-sdk-golang/" +
+      "service/vod/models/request\240\001\001\330\001\001\312\002#Bytep" +
+      "lus\\Service\\Vod\\Models\\Request\342\002\'Byteplu" +
+      "s\\Service\\Vod\\Models\\GPBMetadatab\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1099,25 +1101,25 @@ public final class VodRequest {
     internal_static_Byteplus_Vod_Models_Request_VodApplyUploadInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Request_VodApplyUploadInfoRequest_descriptor,
-        new java.lang.String[] { "SpaceName", "SessionKey", "FileSize", "FileType", "FileName", "StorageClass", "FileExtension", "UploadHostPrefer", });
+        new java.lang.String[] { "SpaceName", "SessionKey", "FileSize", "FileType", "FileName", "StorageClass", "FileExtension", "UploadHostPrefer", "ClientNetWorkMode", });
     internal_static_Byteplus_Vod_Models_Request_VodUploadMediaRequest_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_Byteplus_Vod_Models_Request_VodUploadMediaRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Request_VodUploadMediaRequest_descriptor,
-        new java.lang.String[] { "SpaceName", "FilePath", "CallbackArgs", "Functions", "FileName", "StorageClass", "FileExtension", "VodUploadSource", "UploadHostPrefer", "SupportParseManifest", });
+        new java.lang.String[] { "SpaceName", "FilePath", "CallbackArgs", "Functions", "FileName", "StorageClass", "FileExtension", "VodUploadSource", "UploadHostPrefer", "SupportParseManifest", "ClientNetWorkMode", });
     internal_static_Byteplus_Vod_Models_Request_VodUploadMaterialRequest_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_Byteplus_Vod_Models_Request_VodUploadMaterialRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Request_VodUploadMaterialRequest_descriptor,
-        new java.lang.String[] { "SpaceName", "FilePath", "CallbackArgs", "Functions", "FileType", "FileName", "FileExtension", "UploadHostPrefer", });
+        new java.lang.String[] { "SpaceName", "FilePath", "CallbackArgs", "Functions", "FileType", "FileName", "FileExtension", "UploadHostPrefer", "ClientNetWorkMode", });
     internal_static_Byteplus_Vod_Models_Request_VodUploadObjectRequest_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_Byteplus_Vod_Models_Request_VodUploadObjectRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Request_VodUploadObjectRequest_descriptor,
-        new java.lang.String[] { "SpaceName", "FilePath", "CallbackArgs", "Functions", "FileName", "FileExtension", "UploadHostPrefer", });
+        new java.lang.String[] { "SpaceName", "FilePath", "CallbackArgs", "Functions", "FileName", "FileExtension", "UploadHostPrefer", "ClientNetWorkMode", });
     internal_static_Byteplus_Vod_Models_Request_VodCommitUploadInfoRequest_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_Byteplus_Vod_Models_Request_VodCommitUploadInfoRequest_fieldAccessorTable = new

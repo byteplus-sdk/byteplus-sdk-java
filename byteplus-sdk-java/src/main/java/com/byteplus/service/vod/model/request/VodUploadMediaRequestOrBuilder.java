@@ -186,4 +186,24 @@ public interface VodUploadMediaRequestOrBuilder extends
    * @return The supportParseManifest.
    */
   boolean getSupportParseManifest();
+
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 17;</code>
+   * @return The clientNetWorkMode.
+   */
+  java.lang.String getClientNetWorkMode();
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 17;</code>
+   * @return The bytes for clientNetWorkMode.
+   */
+  com.google.protobuf.ByteString
+      getClientNetWorkModeBytes();
 }

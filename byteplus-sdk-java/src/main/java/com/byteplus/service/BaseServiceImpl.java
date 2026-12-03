@@ -25,6 +25,9 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.InputStreamEntity;
+import java.io.InputStream;
 import org.apache.http.client.utils.URIBuilder;
 import org.apache.http.entity.ByteArrayEntity;
 import org.apache.http.entity.FileEntity;
@@ -224,6 +227,62 @@ public abstract class BaseServiceImpl implements IBaseService {
             return client.execute(httpPut);
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (response != null) {
+                EntityUtils.consumeQuietly(response.getEntity());
+            }
+        }
+        return null;
+    }
+
+    public HttpResponse postDataWithResponse(String url, byte[] data, Map<String, String> headers) {
+        HttpPost httpPost = new HttpPost(url);
+        HttpEntity httpEntity = new ByteArrayEntity(data);
+        if (headers != null && headers.size() > 0) {
+            for (Map.Entry<String, String> entry : headers.entrySet()) {
+                httpPost.setHeader(entry.getKey(), entry.getValue());
+            }
+        }
+        httpPost.setEntity(httpEntity);
+        HttpResponse response = null;
+        try {
+            HttpClient client;
+            if (getHttpClient() != null) {
+                client = getHttpClient();
+            } else {
+                client = HttpClients.createDefault();
+            }
+            return client.execute(httpPost);
+        } catch (Exception e) {
+            LOG.error("Post data with response failed", e);
+        } finally {
+            if (response != null) {
+                EntityUtils.consumeQuietly(response.getEntity());
+            }
+        }
+        return null;
+    }
+
+    public HttpResponse putDataWithResponse(String url, InputStream inputStream, Map<String, String> headers) {
+        HttpPut httpPut = new HttpPut(url);
+        HttpEntity httpEntity = new InputStreamEntity(inputStream);
+        if (headers != null && headers.size() > 0) {
+            for (Map.Entry<String, String> entry : headers.entrySet()) {
+                httpPut.setHeader(entry.getKey(), entry.getValue());
+            }
+        }
+        httpPut.setEntity(httpEntity);
+        HttpResponse response = null;
+        try {
+            HttpClient client;
+            if (getHttpClient() != null) {
+                client = getHttpClient();
+            } else {
+                client = HttpClients.createDefault();
+            }
+            return client.execute(httpPut);
+        } catch (Exception e) {
+            LOG.error("Put data with response failed", e);
         } finally {
             if (response != null) {
                 EntityUtils.consumeQuietly(response.getEntity());

@@ -22,6 +22,7 @@ private static final long serialVersionUID = 0L;
     fileName_ = "";
     fileExtension_ = "";
     uploadHostPrefer_ = "";
+    clientNetWorkMode_ = "";
   }
 
   @java.lang.Override
@@ -98,6 +99,12 @@ private static final long serialVersionUID = 0L;
             java.lang.String s = input.readStringRequireUtf8();
 
             uploadHostPrefer_ = s;
+            break;
+          }
+          case 74: {
+            java.lang.String s = input.readStringRequireUtf8();
+
+            clientNetWorkMode_ = s;
             break;
           }
           default: {
@@ -228,7 +235,8 @@ private static final long serialVersionUID = 0L;
   private double fileSize_;
   /**
    * <pre>
-   * 上传的文件大小，单位为字节，非必填参数 
+   * 上传的文件大小，单位为字节。ClientNetWorkMode 为 vpc-inner
+   * 时必须传真实正数大小
    * </pre>
    *
    * <code>double FileSize = 3;</code>
@@ -438,6 +446,52 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int CLIENTNETWORKMODE_FIELD_NUMBER = 9;
+  private volatile java.lang.Object clientNetWorkMode_;
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 9;</code>
+   * @return The clientNetWorkMode.
+   */
+  @java.lang.Override
+  public java.lang.String getClientNetWorkMode() {
+    java.lang.Object ref = clientNetWorkMode_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs =
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      clientNetWorkMode_ = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 9;</code>
+   * @return The bytes for clientNetWorkMode.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getClientNetWorkModeBytes() {
+    java.lang.Object ref = clientNetWorkMode_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      clientNetWorkMode_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -476,6 +530,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(uploadHostPrefer_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 8, uploadHostPrefer_);
     }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientNetWorkMode_)) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 9, clientNetWorkMode_);
+    }
     unknownFields.writeTo(output);
   }
 
@@ -511,6 +568,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(uploadHostPrefer_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, uploadHostPrefer_);
     }
+    if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(clientNetWorkMode_)) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, clientNetWorkMode_);
+    }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
     return size;
@@ -543,6 +603,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getFileExtension())) return false;
     if (!getUploadHostPrefer()
         .equals(other.getUploadHostPrefer())) return false;
+    if (!getClientNetWorkMode()
+        .equals(other.getClientNetWorkMode())) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -571,6 +633,8 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getFileExtension().hashCode();
     hash = (37 * hash) + UPLOADHOSTPREFER_FIELD_NUMBER;
     hash = (53 * hash) + getUploadHostPrefer().hashCode();
+    hash = (37 * hash) + CLIENTNETWORKMODE_FIELD_NUMBER;
+    hash = (53 * hash) + getClientNetWorkMode().hashCode();
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -720,6 +784,8 @@ private static final long serialVersionUID = 0L;
 
       uploadHostPrefer_ = "";
 
+      clientNetWorkMode_ = "";
+
       return this;
     }
 
@@ -754,6 +820,7 @@ private static final long serialVersionUID = 0L;
       result.storageClass_ = storageClass_;
       result.fileExtension_ = fileExtension_;
       result.uploadHostPrefer_ = uploadHostPrefer_;
+      result.clientNetWorkMode_ = clientNetWorkMode_;
       onBuilt();
       return result;
     }
@@ -830,6 +897,10 @@ private static final long serialVersionUID = 0L;
       }
       if (!other.getUploadHostPrefer().isEmpty()) {
         uploadHostPrefer_ = other.uploadHostPrefer_;
+        onChanged();
+      }
+      if (!other.getClientNetWorkMode().isEmpty()) {
+        clientNetWorkMode_ = other.clientNetWorkMode_;
         onChanged();
       }
       this.mergeUnknownFields(other.unknownFields);
@@ -1056,7 +1127,8 @@ private static final long serialVersionUID = 0L;
     private double fileSize_ ;
     /**
      * <pre>
-     * 上传的文件大小，单位为字节，非必填参数 
+     * 上传的文件大小，单位为字节。ClientNetWorkMode 为 vpc-inner
+     * 时必须传真实正数大小
      * </pre>
      *
      * <code>double FileSize = 3;</code>
@@ -1068,7 +1140,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 上传的文件大小，单位为字节，非必填参数 
+     * 上传的文件大小，单位为字节。ClientNetWorkMode 为 vpc-inner
+     * 时必须传真实正数大小
      * </pre>
      *
      * <code>double FileSize = 3;</code>
@@ -1083,7 +1156,8 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 上传的文件大小，单位为字节，非必填参数 
+     * 上传的文件大小，单位为字节。ClientNetWorkMode 为 vpc-inner
+     * 时必须传真实正数大小
      * </pre>
      *
      * <code>double FileSize = 3;</code>
@@ -1519,6 +1593,102 @@ private static final long serialVersionUID = 0L;
   checkByteStringIsUtf8(value);
       
       uploadHostPrefer_ = value;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object clientNetWorkMode_ = "";
+    /**
+     * <pre>
+     * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+     * </pre>
+     *
+     * <code>string ClientNetWorkMode = 9;</code>
+     * @return The clientNetWorkMode.
+     */
+    public java.lang.String getClientNetWorkMode() {
+      java.lang.Object ref = clientNetWorkMode_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        clientNetWorkMode_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+     * </pre>
+     *
+     * <code>string ClientNetWorkMode = 9;</code>
+     * @return The bytes for clientNetWorkMode.
+     */
+    public com.google.protobuf.ByteString
+        getClientNetWorkModeBytes() {
+      java.lang.Object ref = clientNetWorkMode_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        clientNetWorkMode_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+     * </pre>
+     *
+     * <code>string ClientNetWorkMode = 9;</code>
+     * @param value The clientNetWorkMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClientNetWorkMode(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+
+      clientNetWorkMode_ = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+     * </pre>
+     *
+     * <code>string ClientNetWorkMode = 9;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearClientNetWorkMode() {
+
+      clientNetWorkMode_ = getDefaultInstance().getClientNetWorkMode();
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+     * </pre>
+     *
+     * <code>string ClientNetWorkMode = 9;</code>
+     * @param value The bytes for clientNetWorkMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClientNetWorkModeBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+
+      clientNetWorkMode_ = value;
       onChanged();
       return this;
     }

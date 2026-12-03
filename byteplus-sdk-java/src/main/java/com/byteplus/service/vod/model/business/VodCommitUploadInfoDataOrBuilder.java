@@ -93,4 +93,24 @@ public interface VodCommitUploadInfoDataOrBuilder extends
    */
   com.google.protobuf.ByteString
       getMidBytes();
+
+  /**
+   * <pre>
+   * 图片媒资 id；图片媒资上传成功时返回
+   * </pre>
+   *
+   * <code>string Pid = 5;</code>
+   * @return The pid.
+   */
+  java.lang.String getPid();
+  /**
+   * <pre>
+   * 图片媒资 id；图片媒资上传成功时返回
+   * </pre>
+   *
+   * <code>string Pid = 5;</code>
+   * @return The bytes for pid.
+   */
+  com.google.protobuf.ByteString
+      getPidBytes();
 }

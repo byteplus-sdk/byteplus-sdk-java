@@ -132,4 +132,16 @@ public interface ApplyUploadInfoParamOrBuilder extends
    */
   com.google.protobuf.ByteString
       getUploadHostPreferBytes();
+
+  /**
+   * <code>string ClientNetWorkMode = 13;</code>
+   * @return The clientNetWorkMode.
+   */
+  java.lang.String getClientNetWorkMode();
+  /**
+   * <code>string ClientNetWorkMode = 13;</code>
+   * @return The bytes for clientNetWorkMode.
+   */
+  com.google.protobuf.ByteString
+      getClientNetWorkModeBytes();
 }

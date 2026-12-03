@@ -81,6 +81,19 @@ private static final long serialVersionUID = 0L;
             sDKParam_ = s;
             break;
           }
+          case 34: {
+            com.byteplus.service.vod.model.business.VpcTosUploadAddress.Builder subBuilder = null;
+            if (vpcTosUploadAddress_ != null) {
+              subBuilder = vpcTosUploadAddress_.toBuilder();
+            }
+            vpcTosUploadAddress_ = input.readMessage(com.byteplus.service.vod.model.business.VpcTosUploadAddress.parser(), extensionRegistry);
+            if (subBuilder != null) {
+              subBuilder.mergeFrom(vpcTosUploadAddress_);
+              vpcTosUploadAddress_ = subBuilder.buildPartial();
+            }
+
+            break;
+          }
           default: {
             if (!parseUnknownField(
                 input, unknownFields, extensionRegistry, tag)) {
@@ -203,6 +216,32 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int VPCTOSUPLOADADDRESS_FIELD_NUMBER = 4;
+  private com.byteplus.service.vod.model.business.VpcTosUploadAddress vpcTosUploadAddress_;
+  /**
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+   * @return Whether the vpcTosUploadAddress field is set.
+   */
+  @java.lang.Override
+  public boolean hasVpcTosUploadAddress() {
+    return vpcTosUploadAddress_ != null;
+  }
+  /**
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+   * @return The vpcTosUploadAddress.
+   */
+  @java.lang.Override
+  public com.byteplus.service.vod.model.business.VpcTosUploadAddress getVpcTosUploadAddress() {
+    return vpcTosUploadAddress_ == null ? com.byteplus.service.vod.model.business.VpcTosUploadAddress.getDefaultInstance() : vpcTosUploadAddress_;
+  }
+  /**
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+   */
+  @java.lang.Override
+  public com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder getVpcTosUploadAddressOrBuilder() {
+    return getVpcTosUploadAddress();
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -226,6 +265,9 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sDKParam_)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 3, sDKParam_);
     }
+    if (vpcTosUploadAddress_ != null) {
+      output.writeMessage(4, getVpcTosUploadAddress());
+    }
     unknownFields.writeTo(output);
   }
 
@@ -245,6 +287,10 @@ private static final long serialVersionUID = 0L;
     }
     if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sDKParam_)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, sDKParam_);
+    }
+    if (vpcTosUploadAddress_ != null) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeMessageSize(4, getVpcTosUploadAddress());
     }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
@@ -273,6 +319,11 @@ private static final long serialVersionUID = 0L;
     }
     if (!getSDKParam()
         .equals(other.getSDKParam())) return false;
+    if (hasVpcTosUploadAddress() != other.hasVpcTosUploadAddress()) return false;
+    if (hasVpcTosUploadAddress()) {
+      if (!getVpcTosUploadAddress()
+          .equals(other.getVpcTosUploadAddress())) return false;
+    }
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -294,6 +345,10 @@ private static final long serialVersionUID = 0L;
     }
     hash = (37 * hash) + SDKPARAM_FIELD_NUMBER;
     hash = (53 * hash) + getSDKParam().hashCode();
+    if (hasVpcTosUploadAddress()) {
+      hash = (37 * hash) + VPCTOSUPLOADADDRESS_FIELD_NUMBER;
+      hash = (53 * hash) + getVpcTosUploadAddress().hashCode();
+    }
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -441,6 +496,12 @@ private static final long serialVersionUID = 0L;
       }
       sDKParam_ = "";
 
+      if (vpcTosUploadAddressBuilder_ == null) {
+        vpcTosUploadAddress_ = null;
+      } else {
+        vpcTosUploadAddress_ = null;
+        vpcTosUploadAddressBuilder_ = null;
+      }
       return this;
     }
 
@@ -478,6 +539,11 @@ private static final long serialVersionUID = 0L;
         result.flushUploadResult_ = flushUploadResultBuilder_.build();
       }
       result.sDKParam_ = sDKParam_;
+      if (vpcTosUploadAddressBuilder_ == null) {
+        result.vpcTosUploadAddress_ = vpcTosUploadAddress_;
+      } else {
+        result.vpcTosUploadAddress_ = vpcTosUploadAddressBuilder_.build();
+      }
       onBuilt();
       return result;
     }
@@ -535,6 +601,9 @@ private static final long serialVersionUID = 0L;
       if (!other.getSDKParam().isEmpty()) {
         sDKParam_ = other.sDKParam_;
         onChanged();
+      }
+      if (other.hasVpcTosUploadAddress()) {
+        mergeVpcTosUploadAddress(other.getVpcTosUploadAddress());
       }
       this.mergeUnknownFields(other.unknownFields);
       onChanged();
@@ -877,6 +946,125 @@ private static final long serialVersionUID = 0L;
       sDKParam_ = value;
       onChanged();
       return this;
+    }
+
+    private com.byteplus.service.vod.model.business.VpcTosUploadAddress vpcTosUploadAddress_;
+    private com.google.protobuf.SingleFieldBuilderV3<
+        com.byteplus.service.vod.model.business.VpcTosUploadAddress, com.byteplus.service.vod.model.business.VpcTosUploadAddress.Builder, com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder> vpcTosUploadAddressBuilder_;
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     * @return Whether the vpcTosUploadAddress field is set.
+     */
+    public boolean hasVpcTosUploadAddress() {
+      return vpcTosUploadAddressBuilder_ != null || vpcTosUploadAddress_ != null;
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     * @return The vpcTosUploadAddress.
+     */
+    public com.byteplus.service.vod.model.business.VpcTosUploadAddress getVpcTosUploadAddress() {
+      if (vpcTosUploadAddressBuilder_ == null) {
+        return vpcTosUploadAddress_ == null ? com.byteplus.service.vod.model.business.VpcTosUploadAddress.getDefaultInstance() : vpcTosUploadAddress_;
+      } else {
+        return vpcTosUploadAddressBuilder_.getMessage();
+      }
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    public Builder setVpcTosUploadAddress(com.byteplus.service.vod.model.business.VpcTosUploadAddress value) {
+      if (vpcTosUploadAddressBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        vpcTosUploadAddress_ = value;
+        onChanged();
+      } else {
+        vpcTosUploadAddressBuilder_.setMessage(value);
+      }
+
+      return this;
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    public Builder setVpcTosUploadAddress(
+        com.byteplus.service.vod.model.business.VpcTosUploadAddress.Builder builderForValue) {
+      if (vpcTosUploadAddressBuilder_ == null) {
+        vpcTosUploadAddress_ = builderForValue.build();
+        onChanged();
+      } else {
+        vpcTosUploadAddressBuilder_.setMessage(builderForValue.build());
+      }
+
+      return this;
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    public Builder mergeVpcTosUploadAddress(com.byteplus.service.vod.model.business.VpcTosUploadAddress value) {
+      if (vpcTosUploadAddressBuilder_ == null) {
+        if (vpcTosUploadAddress_ != null) {
+          vpcTosUploadAddress_ =
+            com.byteplus.service.vod.model.business.VpcTosUploadAddress.newBuilder(vpcTosUploadAddress_).mergeFrom(value).buildPartial();
+        } else {
+          vpcTosUploadAddress_ = value;
+        }
+        onChanged();
+      } else {
+        vpcTosUploadAddressBuilder_.mergeFrom(value);
+      }
+
+      return this;
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    public Builder clearVpcTosUploadAddress() {
+      if (vpcTosUploadAddressBuilder_ == null) {
+        vpcTosUploadAddress_ = null;
+        onChanged();
+      } else {
+        vpcTosUploadAddress_ = null;
+        vpcTosUploadAddressBuilder_ = null;
+      }
+
+      return this;
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    public com.byteplus.service.vod.model.business.VpcTosUploadAddress.Builder getVpcTosUploadAddressBuilder() {
+
+      onChanged();
+      return getVpcTosUploadAddressFieldBuilder().getBuilder();
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    public com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder getVpcTosUploadAddressOrBuilder() {
+      if (vpcTosUploadAddressBuilder_ != null) {
+        return vpcTosUploadAddressBuilder_.getMessageOrBuilder();
+      } else {
+        return vpcTosUploadAddress_ == null ?
+            com.byteplus.service.vod.model.business.VpcTosUploadAddress.getDefaultInstance() : vpcTosUploadAddress_;
+      }
+    }
+    /**
+     * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 4;</code>
+     */
+    private com.google.protobuf.SingleFieldBuilderV3<
+        com.byteplus.service.vod.model.business.VpcTosUploadAddress, com.byteplus.service.vod.model.business.VpcTosUploadAddress.Builder, com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder>
+        getVpcTosUploadAddressFieldBuilder() {
+      if (vpcTosUploadAddressBuilder_ == null) {
+        vpcTosUploadAddressBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+            com.byteplus.service.vod.model.business.VpcTosUploadAddress, com.byteplus.service.vod.model.business.VpcTosUploadAddress.Builder, com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder>(
+                getVpcTosUploadAddress(),
+                getParentForChildren(),
+                isClean());
+        vpcTosUploadAddress_ = null;
+      }
+      return vpcTosUploadAddressBuilder_;
     }
     @java.lang.Override
     public final Builder setUnknownFields(

@@ -169,6 +169,26 @@ public final class VodUpload {
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_Byteplus_Vod_Models_Business_VodParseUploadManifestResult_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_descriptor;
+  static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_PutUrlHeadersEntry_descriptor;
+  static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_PutUrlHeadersEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_descriptor;
+  static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_CompleteUrlHeadersEntry_descriptor;
+  static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_CompleteUrlHeadersEntry_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -200,104 +220,124 @@ public final class VodUpload {
       "iness.VodURLSet\022\026\n\016NotExistJobIds\030\002 \003(\t\"" +
       "\\\n\rVodCommitData\022K\n\004Data\030\001 \001(\0132=.Byteplu" +
       "s.Vod.Models.Business.VodCommitUploadInf" +
-      "oResponseData\"\245\001\n\037VodCommitUploadInfoRes" +
+      "oResponseData\"\262\001\n\037VodCommitUploadInfoRes" +
       "ponseData\022\013\n\003Vid\030\001 \001(\t\022?\n\nSourceInfo\030\002 \001" +
       "(\0132+.Byteplus.Vod.Models.Business.VodSou" +
       "rceInfo\022\021\n\tPosterUri\030\003 \001(\t\022\024\n\014CallbackAr" +
-      "gs\030\004 \001(\t\022\013\n\003Mid\030\005 \001(\t\"\331\001\n\tVodURLSet\022\021\n\tR" +
-      "equestId\030\001 \001(\t\022\r\n\005JobId\030\002 \001(\t\022\021\n\tSourceU" +
-      "rl\030\003 \001(\t\022\r\n\005State\030\004 \001(\t\022\013\n\003Vid\030\005 \001(\t\022\021\n\t" +
-      "SpaceName\030\006 \001(\t\022\021\n\tAccountId\030\007 \001(\t\022?\n\nSo" +
-      "urceInfo\030\010 \001(\0132+.Byteplus.Vod.Models.Bus" +
-      "iness.VodSourceInfo\022\024\n\014CallbackArgs\030\t \001(" +
-      "\t\"^\n\030VodApplyUploadInfoResult\022B\n\004Data\030\001 " +
-      "\001(\01324.Byteplus.Vod.Models.Business.VodAp" +
-      "plyUploadInfoData\"_\n\026VodApplyUploadInfoD" +
-      "ata\022E\n\rUploadAddress\030\001 \001(\0132..Byteplus.Vo" +
-      "d.Models.Business.VodUploadAddress\"\276\001\n\020V" +
-      "odUploadAddress\022>\n\nStoreInfos\030\001 \003(\0132*.By" +
-      "teplus.Vod.Models.Business.VodStoreInfo\022" +
-      "\023\n\013UploadHosts\030\002 \003(\t\022A\n\014UploadHeader\030\003 \003" +
-      "(\0132+.Byteplus.Vod.Models.Business.VodHea" +
-      "derPair\022\022\n\nSessionKey\030\004 \001(\t\".\n\014VodStoreI" +
-      "nfo\022\020\n\010StoreUri\030\001 \001(\t\022\014\n\004Auth\030\002 \001(\t\"+\n\rV" +
-      "odHeaderPair\022\013\n\003Key\030\001 \001(\t\022\r\n\005Value\030\002 \001(\t" +
-      "\"`\n\031VodCommitUploadInfoResult\022C\n\004Data\030\001 " +
-      "\001(\01325.Byteplus.Vod.Models.Business.VodCo" +
-      "mmitUploadInfoData\"\207\001\n\027VodCommitUploadIn" +
-      "foData\022\013\n\003Vid\030\001 \001(\t\022\021\n\tPosterUri\030\002 \001(\t\022?" +
-      "\n\nSourceInfo\030\003 \001(\0132+.Byteplus.Vod.Models" +
-      ".Business.VodSourceInfo\022\013\n\003Mid\030\004 \001(\t\"\335\002\n" +
-      "\026VodUploadFunctionInput\022\024\n\014SnapshotTime\030" +
-      "\001 \001(\001\022\r\n\005Title\030\002 \001(\t\022\014\n\004Tags\030\003 \001(\t\022\023\n\013De" +
-      "scription\030\004 \001(\t\022\020\n\010Category\030\005 \001(\t\022\022\n\nRec" +
-      "ordType\030\006 \001(\005\022\016\n\006Format\030\007 \001(\t\022\030\n\020Classif" +
-      "icationId\030\010 \001(\005\022\022\n\nTemplateId\030\t \001(\t\022\013\n\003V" +
-      "id\030\n \001(\t\022\013\n\003Fid\030\013 \001(\t\022\020\n\010Language\030\014 \001(\t\022" +
-      "\020\n\010StoreUri\030\r \001(\t\022\016\n\006Source\030\016 \001(\t\022\013\n\003Tag" +
-      "\030\017 \001(\t\022\023\n\013AutoPublish\030\020 \001(\010\022\022\n\nActionTyp" +
-      "e\030\021 \001(\t\022\023\n\013TemplateIds\030c \003(\t\"f\n\021VodUploa" +
-      "dFunction\022\014\n\004Name\030\001 \001(\t\022C\n\005Input\030\002 \001(\01324" +
-      ".Byteplus.Vod.Models.Business.VodUploadF" +
-      "unctionInput\"\306\001\n\025CommitUploadInfoParam\022\021" +
-      "\n\tSpaceName\030\001 \001(\t\022\024\n\014CallbackArgs\030\002 \001(\t\022" +
-      "\022\n\nSessionKey\030\003 \001(\t\022B\n\tFunctions\030\004 \003(\0132/" +
-      ".Byteplus.Vod.Models.Business.VodUploadF" +
-      "unction\022\023\n\013GetMetaMode\030\005 \001(\t\022\027\n\017VodUploa" +
-      "dSource\030\006 \001(\t\"\225\001\n\025CommitRequestBodyJson\022" +
-      "\021\n\tSpaceName\030\001 \001(\t\022\022\n\nSessionKey\030\002 \001(\t\022\024" +
-      "\n\014CallbackArgs\030\003 \001(\t\022\021\n\tFunctions\030\004 \001(\t\022" +
-      "\023\n\013GetMetaMode\030\005 \001(\t\022\027\n\017VodUploadSource\030" +
-      "\006 \001(\t\"\206\002\n\024ApplyUploadInfoParam\022\021\n\tSpaceN" +
-      "ame\030\001 \001(\t\022\020\n\010FileType\030\002 \001(\t\022\022\n\nSessionKe" +
-      "y\030\003 \001(\t\022\020\n\010FileSize\030\004 \001(\001\022\021\n\tMediaType\030\005" +
-      " \001(\t\022\017\n\007TosKeys\030\006 \001(\t\022\025\n\rFileExtension\030\007" +
-      " \001(\t\022\022\n\nFilePrefix\030\010 \001(\t\022\027\n\017FlushUploadM" +
-      "ode\030\t \001(\005\022\013\n\003Md5\030\n \001(\t\022\024\n\014StorageClass\030\013" +
-      " \001(\005\022\030\n\020UploadHostPrefer\030\014 \001(\t\"\224\001\n\016Commi" +
-      "tResponse\022\013\n\003Vid\030\001 \001(\t\022\013\n\003Mid\030\002 \001(\t\022?\n\nS" +
-      "ourceInfo\030\003 \001(\0132+.Byteplus.Vod.Models.Bu" +
-      "siness.VodSourceInfo\022\021\n\tPosterUri\030\004 \001(\t\022" +
-      "\024\n\014CallbackArgs\030\005 \001(\t\">\n\023VodUploadOption" +
-      "Info\022\022\n\nTemplateId\030\001 \001(\t\022\023\n\013TemplateIds\030" +
-      "c \003(\t\"\224\002\n\025VodUploadCallbackData\022\014\n\004Code\030" +
-      "\001 \001(\t\022\017\n\007Message\030\002 \001(\t\022\024\n\014CallbackArgs\030\003" +
-      " \001(\t\022\013\n\003Vid\030\004 \001(\t\022\013\n\003Mid\030\005 \001(\t\022\021\n\tSpaceN" +
-      "ame\030\006 \001(\t\022?\n\nSourceInfo\030\007 \001(\0132+.Byteplus" +
+      "gs\030\004 \001(\t\022\013\n\003Mid\030\005 \001(\t\022\013\n\003Pid\030\006 \001(\t\"\331\001\n\tV" +
+      "odURLSet\022\021\n\tRequestId\030\001 \001(\t\022\r\n\005JobId\030\002 \001" +
+      "(\t\022\021\n\tSourceUrl\030\003 \001(\t\022\r\n\005State\030\004 \001(\t\022\013\n\003" +
+      "Vid\030\005 \001(\t\022\021\n\tSpaceName\030\006 \001(\t\022\021\n\tAccountI" +
+      "d\030\007 \001(\t\022?\n\nSourceInfo\030\010 \001(\0132+.Byteplus.V" +
+      "od.Models.Business.VodSourceInfo\022\024\n\014Call" +
+      "backArgs\030\t \001(\t\"^\n\030VodApplyUploadInfoResu" +
+      "lt\022B\n\004Data\030\001 \001(\01324.Byteplus.Vod.Models.B" +
+      "usiness.VodApplyUploadInfoData\"\257\001\n\026VodAp" +
+      "plyUploadInfoData\022E\n\rUploadAddress\030\001 \001(\013" +
+      "2..Byteplus.Vod.Models.Business.VodUploa" +
+      "dAddress\022N\n\023VpcTosUploadAddress\030\003 \001(\01321." +
+      "Byteplus.Vod.Models.Business.VpcTosUploa" +
+      "dAddress\"\276\001\n\020VodUploadAddress\022>\n\nStoreIn" +
+      "fos\030\001 \003(\0132*.Byteplus.Vod.Models.Business" +
+      ".VodStoreInfo\022\023\n\013UploadHosts\030\002 \003(\t\022A\n\014Up" +
+      "loadHeader\030\003 \003(\0132+.Byteplus.Vod.Models.B" +
+      "usiness.VodHeaderPair\022\022\n\nSessionKey\030\004 \001(" +
+      "\t\".\n\014VodStoreInfo\022\020\n\010StoreUri\030\001 \001(\t\022\014\n\004A" +
+      "uth\030\002 \001(\t\"+\n\rVodHeaderPair\022\013\n\003Key\030\001 \001(\t\022" +
+      "\r\n\005Value\030\002 \001(\t\"`\n\031VodCommitUploadInfoRes" +
+      "ult\022C\n\004Data\030\001 \001(\01325.Byteplus.Vod.Models." +
+      "Business.VodCommitUploadInfoData\"\224\001\n\027Vod" +
+      "CommitUploadInfoData\022\013\n\003Vid\030\001 \001(\t\022\021\n\tPos" +
+      "terUri\030\002 \001(\t\022?\n\nSourceInfo\030\003 \001(\0132+.Bytep" +
+      "lus.Vod.Models.Business.VodSourceInfo\022\013\n" +
+      "\003Mid\030\004 \001(\t\022\013\n\003Pid\030\005 \001(\t\"\335\002\n\026VodUploadFun" +
+      "ctionInput\022\024\n\014SnapshotTime\030\001 \001(\001\022\r\n\005Titl" +
+      "e\030\002 \001(\t\022\014\n\004Tags\030\003 \001(\t\022\023\n\013Description\030\004 \001" +
+      "(\t\022\020\n\010Category\030\005 \001(\t\022\022\n\nRecordType\030\006 \001(\005" +
+      "\022\016\n\006Format\030\007 \001(\t\022\030\n\020ClassificationId\030\010 \001" +
+      "(\005\022\022\n\nTemplateId\030\t \001(\t\022\013\n\003Vid\030\n \001(\t\022\013\n\003F" +
+      "id\030\013 \001(\t\022\020\n\010Language\030\014 \001(\t\022\020\n\010StoreUri\030\r" +
+      " \001(\t\022\016\n\006Source\030\016 \001(\t\022\013\n\003Tag\030\017 \001(\t\022\023\n\013Aut" +
+      "oPublish\030\020 \001(\010\022\022\n\nActionType\030\021 \001(\t\022\023\n\013Te" +
+      "mplateIds\030c \003(\t\"f\n\021VodUploadFunction\022\014\n\004" +
+      "Name\030\001 \001(\t\022C\n\005Input\030\002 \001(\01324.Byteplus.Vod" +
+      ".Models.Business.VodUploadFunctionInput\"" +
+      "\306\001\n\025CommitUploadInfoParam\022\021\n\tSpaceName\030\001" +
+      " \001(\t\022\024\n\014CallbackArgs\030\002 \001(\t\022\022\n\nSessionKey" +
+      "\030\003 \001(\t\022B\n\tFunctions\030\004 \003(\0132/.Byteplus.Vod" +
+      ".Models.Business.VodUploadFunction\022\023\n\013Ge" +
+      "tMetaMode\030\005 \001(\t\022\027\n\017VodUploadSource\030\006 \001(\t" +
+      "\"\225\001\n\025CommitRequestBodyJson\022\021\n\tSpaceName\030" +
+      "\001 \001(\t\022\022\n\nSessionKey\030\002 \001(\t\022\024\n\014CallbackArg" +
+      "s\030\003 \001(\t\022\021\n\tFunctions\030\004 \001(\t\022\023\n\013GetMetaMod" +
+      "e\030\005 \001(\t\022\027\n\017VodUploadSource\030\006 \001(\t\"\241\002\n\024App" +
+      "lyUploadInfoParam\022\021\n\tSpaceName\030\001 \001(\t\022\020\n\010" +
+      "FileType\030\002 \001(\t\022\022\n\nSessionKey\030\003 \001(\t\022\020\n\010Fi" +
+      "leSize\030\004 \001(\001\022\021\n\tMediaType\030\005 \001(\t\022\017\n\007TosKe" +
+      "ys\030\006 \001(\t\022\025\n\rFileExtension\030\007 \001(\t\022\022\n\nFileP" +
+      "refix\030\010 \001(\t\022\027\n\017FlushUploadMode\030\t \001(\005\022\013\n\003" +
+      "Md5\030\n \001(\t\022\024\n\014StorageClass\030\013 \001(\005\022\030\n\020Uploa" +
+      "dHostPrefer\030\014 \001(\t\022\031\n\021ClientNetWorkMode\030\r" +
+      " \001(\t\"\241\001\n\016CommitResponse\022\013\n\003Vid\030\001 \001(\t\022\013\n\003" +
+      "Mid\030\002 \001(\t\022?\n\nSourceInfo\030\003 \001(\0132+.Byteplus" +
       ".Vod.Models.Business.VodSourceInfo\022\021\n\tPo" +
-      "sterUri\030\010 \001(\t\022E\n\nOptionInfo\030\t \001(\01321.Byte" +
-      "plus.Vod.Models.Business.VodUploadOption" +
-      "Info\"\237\001\n\020CallbackResponse\022\021\n\tRequestId\030\001" +
-      " \001(\t\022\017\n\007Version\030\002 \001(\t\022\021\n\tEventTime\030\003 \001(\t" +
-      "\022\021\n\tEventType\030\004 \001(\t\022A\n\004Data\030\005 \001(\01323.Byte" +
-      "plus.Vod.Models.Business.VodUploadCallba" +
-      "ckData\"+\n\tStoreInfo\022\020\n\010StoreUri\030\001 \001(\t\022\014\n" +
-      "\004Auth\030\002 \001(\t\"(\n\nHeaderPair\022\013\n\003Key\030\001 \001(\t\022\r" +
-      "\n\005Value\030\002 \001(\t\"\265\001\n\rUploadAddress\022;\n\nStore" +
-      "Infos\030\001 \003(\0132\'.Byteplus.Vod.Models.Busine" +
-      "ss.StoreInfo\022\023\n\013UploadHosts\030\002 \003(\t\022>\n\014Upl" +
-      "oadHeader\030\003 \003(\0132(.Byteplus.Vod.Models.Bu" +
-      "siness.HeaderPair\022\022\n\nSessionKey\030\004 \001(\t\"\254\001" +
-      "\n\021FlushUploadResult\022\023\n\013FlushUpload\030\001 \001(\010" +
-      "\022\013\n\003Vid\030\002 \001(\t\022\013\n\003Mid\030\003 \001(\t\022?\n\nSourceInfo" +
-      "\030\004 \001(\0132+.Byteplus.Vod.Models.Business.Vo" +
-      "dSourceInfo\022\021\n\tPosterUri\030\005 \001(\t\022\024\n\014Callba" +
-      "ckArgs\030\006 \001(\t\"\261\001\n\rApplyResponse\022B\n\rUpload" +
-      "Address\030\001 \001(\0132+.Byteplus.Vod.Models.Busi" +
-      "ness.UploadAddress\022J\n\021FlushUploadResult\030" +
-      "\002 \001(\0132/.Byteplus.Vod.Models.Business.Flu" +
-      "shUploadResult\022\020\n\010SDKParam\030\003 \001(\t\"3\n\032VodP" +
-      "arseUploadManifestData\022\025\n\rMediaSegments\030" +
-      "\001 \003(\t\"f\n\034VodParseUploadManifestResult\022F\n" +
-      "\004Data\030\001 \001(\01328.Byteplus.Vod.Models.Busine" +
-      "ss.VodParseUploadManifestData*:\n\020Storage" +
-      "ClassType\022\013\n\007Default\020\000\022\014\n\010Standard\020\001\022\013\n\007" +
-      "Archive\020\002B\331\001\n\'com.byteplus.service.vod.m" +
-      "odel.businessB\tVodUploadP\001ZGgithub.com/b" +
-      "yteplus-sdk/byteplus-sdk-golang/service/" +
-      "vod/models/business\240\001\001\330\001\001\302\002\000\312\002$Byteplus\\" +
-      "Service\\Vod\\Models\\Business\342\002\'Byteplus\\S" +
-      "ervice\\Vod\\Models\\GPBMetadatab\006proto3"
+      "sterUri\030\004 \001(\t\022\024\n\014CallbackArgs\030\005 \001(\t\022\013\n\003P" +
+      "id\030\006 \001(\t\">\n\023VodUploadOptionInfo\022\022\n\nTempl" +
+      "ateId\030\001 \001(\t\022\023\n\013TemplateIds\030c \003(\t\"\224\002\n\025Vod" +
+      "UploadCallbackData\022\014\n\004Code\030\001 \001(\t\022\017\n\007Mess" +
+      "age\030\002 \001(\t\022\024\n\014CallbackArgs\030\003 \001(\t\022\013\n\003Vid\030\004" +
+      " \001(\t\022\013\n\003Mid\030\005 \001(\t\022\021\n\tSpaceName\030\006 \001(\t\022?\n\n" +
+      "SourceInfo\030\007 \001(\0132+.Byteplus.Vod.Models.B" +
+      "usiness.VodSourceInfo\022\021\n\tPosterUri\030\010 \001(\t" +
+      "\022E\n\nOptionInfo\030\t \001(\01321.Byteplus.Vod.Mode" +
+      "ls.Business.VodUploadOptionInfo\"\237\001\n\020Call" +
+      "backResponse\022\021\n\tRequestId\030\001 \001(\t\022\017\n\007Versi" +
+      "on\030\002 \001(\t\022\021\n\tEventTime\030\003 \001(\t\022\021\n\tEventType" +
+      "\030\004 \001(\t\022A\n\004Data\030\005 \001(\01323.Byteplus.Vod.Mode" +
+      "ls.Business.VodUploadCallbackData\"+\n\tSto" +
+      "reInfo\022\020\n\010StoreUri\030\001 \001(\t\022\014\n\004Auth\030\002 \001(\t\"(" +
+      "\n\nHeaderPair\022\013\n\003Key\030\001 \001(\t\022\r\n\005Value\030\002 \001(\t" +
+      "\"\265\001\n\rUploadAddress\022;\n\nStoreInfos\030\001 \003(\0132\'" +
+      ".Byteplus.Vod.Models.Business.StoreInfo\022" +
+      "\023\n\013UploadHosts\030\002 \003(\t\022>\n\014UploadHeader\030\003 \003" +
+      "(\0132(.Byteplus.Vod.Models.Business.Header" +
+      "Pair\022\022\n\nSessionKey\030\004 \001(\t\"\254\001\n\021FlushUpload" +
+      "Result\022\023\n\013FlushUpload\030\001 \001(\010\022\013\n\003Vid\030\002 \001(\t" +
+      "\022\013\n\003Mid\030\003 \001(\t\022?\n\nSourceInfo\030\004 \001(\0132+.Byte" +
+      "plus.Vod.Models.Business.VodSourceInfo\022\021" +
+      "\n\tPosterUri\030\005 \001(\t\022\024\n\014CallbackArgs\030\006 \001(\t\"" +
+      "\201\002\n\rApplyResponse\022B\n\rUploadAddress\030\001 \001(\013" +
+      "2+.Byteplus.Vod.Models.Business.UploadAd" +
+      "dress\022J\n\021FlushUploadResult\030\002 \001(\0132/.Bytep" +
+      "lus.Vod.Models.Business.FlushUploadResul" +
+      "t\022\020\n\010SDKParam\030\003 \001(\t\022N\n\023VpcTosUploadAddre" +
+      "ss\030\004 \001(\01321.Byteplus.Vod.Models.Business." +
+      "VpcTosUploadAddress\"3\n\032VodParseUploadMan" +
+      "ifestData\022\025\n\rMediaSegments\030\001 \003(\t\"f\n\034VodP" +
+      "arseUploadManifestResult\022F\n\004Data\030\001 \001(\01328" +
+      ".Byteplus.Vod.Models.Business.VodParseUp" +
+      "loadManifestData\"\255\002\n\023VpcTosUploadAddress" +
+      "\022\022\n\nUploadMode\030\001 \001(\t\022\016\n\006PutUrl\030\002 \001(\t\022D\n\016" +
+      "PartUploadInfo\030\003 \001(\0132,.Byteplus.Vod.Mode" +
+      "ls.Business.PartUploadInfo\022[\n\rPutUrlHead" +
+      "ers\030\004 \003(\0132D.Byteplus.Vod.Models.Business" +
+      ".VpcTosUploadAddress.PutUrlHeadersEntry\022" +
+      "\031\n\021QuickCompleteMode\030\005 \001(\t\0324\n\022PutUrlHead" +
+      "ersEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001" +
+      "\"\355\001\n\016PartUploadInfo\022\020\n\010PartSize\030\001 \001(\003\022\023\n" +
+      "\013PartPutUrls\030\002 \003(\t\022\027\n\017CompletePartUrl\030\003 " +
+      "\001(\t\022`\n\022CompleteUrlHeaders\030\004 \003(\0132D.Bytepl" +
+      "us.Vod.Models.Business.PartUploadInfo.Co" +
+      "mpleteUrlHeadersEntry\0329\n\027CompleteUrlHead" +
+      "ersEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001" +
+      "*:\n\020StorageClassType\022\013\n\007Default\020\000\022\014\n\010Sta" +
+      "ndard\020\001\022\013\n\007Archive\020\002B\331\001\n\'com.byteplus.se" +
+      "rvice.vod.model.businessB\tVodUploadP\001ZGg" +
+      "ithub.com/byteplus-sdk/byteplus-sdk-gola" +
+      "ng/service/vod/models/business\240\001\001\330\001\001\302\002\000\312" +
+      "\002$Byteplus\\Service\\Vod\\Models\\Business\342\002" +
+      "\'Byteplus\\Service\\Vod\\Models\\GPBMetadata" +
+      "b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -345,7 +385,7 @@ public final class VodUpload {
     internal_static_Byteplus_Vod_Models_Business_VodCommitUploadInfoResponseData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_VodCommitUploadInfoResponseData_descriptor,
-        new java.lang.String[] { "Vid", "SourceInfo", "PosterUri", "CallbackArgs", "Mid", });
+        new java.lang.String[] { "Vid", "SourceInfo", "PosterUri", "CallbackArgs", "Mid", "Pid", });
     internal_static_Byteplus_Vod_Models_Business_VodURLSet_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_Byteplus_Vod_Models_Business_VodURLSet_fieldAccessorTable = new
@@ -363,7 +403,7 @@ public final class VodUpload {
     internal_static_Byteplus_Vod_Models_Business_VodApplyUploadInfoData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_VodApplyUploadInfoData_descriptor,
-        new java.lang.String[] { "UploadAddress", });
+        new java.lang.String[] { "UploadAddress", "VpcTosUploadAddress", });
     internal_static_Byteplus_Vod_Models_Business_VodUploadAddress_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_Byteplus_Vod_Models_Business_VodUploadAddress_fieldAccessorTable = new
@@ -393,7 +433,7 @@ public final class VodUpload {
     internal_static_Byteplus_Vod_Models_Business_VodCommitUploadInfoData_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_VodCommitUploadInfoData_descriptor,
-        new java.lang.String[] { "Vid", "PosterUri", "SourceInfo", "Mid", });
+        new java.lang.String[] { "Vid", "PosterUri", "SourceInfo", "Mid", "Pid", });
     internal_static_Byteplus_Vod_Models_Business_VodUploadFunctionInput_descriptor =
       getDescriptor().getMessageTypes().get(15);
     internal_static_Byteplus_Vod_Models_Business_VodUploadFunctionInput_fieldAccessorTable = new
@@ -423,13 +463,13 @@ public final class VodUpload {
     internal_static_Byteplus_Vod_Models_Business_ApplyUploadInfoParam_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_ApplyUploadInfoParam_descriptor,
-        new java.lang.String[] { "SpaceName", "FileType", "SessionKey", "FileSize", "MediaType", "TosKeys", "FileExtension", "FilePrefix", "FlushUploadMode", "Md5", "StorageClass", "UploadHostPrefer", });
+        new java.lang.String[] { "SpaceName", "FileType", "SessionKey", "FileSize", "MediaType", "TosKeys", "FileExtension", "FilePrefix", "FlushUploadMode", "Md5", "StorageClass", "UploadHostPrefer", "ClientNetWorkMode", });
     internal_static_Byteplus_Vod_Models_Business_CommitResponse_descriptor =
       getDescriptor().getMessageTypes().get(20);
     internal_static_Byteplus_Vod_Models_Business_CommitResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_CommitResponse_descriptor,
-        new java.lang.String[] { "Vid", "Mid", "SourceInfo", "PosterUri", "CallbackArgs", });
+        new java.lang.String[] { "Vid", "Mid", "SourceInfo", "PosterUri", "CallbackArgs", "Pid", });
     internal_static_Byteplus_Vod_Models_Business_VodUploadOptionInfo_descriptor =
       getDescriptor().getMessageTypes().get(21);
     internal_static_Byteplus_Vod_Models_Business_VodUploadOptionInfo_fieldAccessorTable = new
@@ -477,7 +517,7 @@ public final class VodUpload {
     internal_static_Byteplus_Vod_Models_Business_ApplyResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_ApplyResponse_descriptor,
-        new java.lang.String[] { "UploadAddress", "FlushUploadResult", "SDKParam", });
+        new java.lang.String[] { "UploadAddress", "FlushUploadResult", "SDKParam", "VpcTosUploadAddress", });
     internal_static_Byteplus_Vod_Models_Business_VodParseUploadManifestData_descriptor =
       getDescriptor().getMessageTypes().get(29);
     internal_static_Byteplus_Vod_Models_Business_VodParseUploadManifestData_fieldAccessorTable = new
@@ -490,6 +530,30 @@ public final class VodUpload {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_Byteplus_Vod_Models_Business_VodParseUploadManifestResult_descriptor,
         new java.lang.String[] { "Data", });
+    internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_descriptor =
+      getDescriptor().getMessageTypes().get(31);
+    internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_descriptor,
+        new java.lang.String[] { "UploadMode", "PutUrl", "PartUploadInfo", "PutUrlHeaders", "QuickCompleteMode", });
+    internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_PutUrlHeadersEntry_descriptor =
+      internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_descriptor.getNestedTypes().get(0);
+    internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_PutUrlHeadersEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_Byteplus_Vod_Models_Business_VpcTosUploadAddress_PutUrlHeadersEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_descriptor =
+      getDescriptor().getMessageTypes().get(32);
+    internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_descriptor,
+        new java.lang.String[] { "PartSize", "PartPutUrls", "CompletePartUrl", "CompleteUrlHeaders", });
+    internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_CompleteUrlHeadersEntry_descriptor =
+      internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_descriptor.getNestedTypes().get(0);
+    internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_CompleteUrlHeadersEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_Byteplus_Vod_Models_Business_PartUploadInfo_CompleteUrlHeadersEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
     com.byteplus.service.vod.model.business.VodCommon.getDescriptor();
   }
 

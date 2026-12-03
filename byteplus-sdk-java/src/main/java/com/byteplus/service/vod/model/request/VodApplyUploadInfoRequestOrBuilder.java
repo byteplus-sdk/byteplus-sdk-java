@@ -49,7 +49,8 @@ public interface VodApplyUploadInfoRequestOrBuilder extends
 
   /**
    * <pre>
-   * 上传的文件大小，单位为字节，非必填参数 
+   * 上传的文件大小，单位为字节。ClientNetWorkMode 为 vpc-inner
+   * 时必须传真实正数大小
    * </pre>
    *
    * <code>double FileSize = 3;</code>
@@ -146,4 +147,24 @@ public interface VodApplyUploadInfoRequestOrBuilder extends
    */
   com.google.protobuf.ByteString
       getUploadHostPreferBytes();
+
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 9;</code>
+   * @return The clientNetWorkMode.
+   */
+  java.lang.String getClientNetWorkMode();
+  /**
+   * <pre>
+   * 客户端网络环境。vpc-inner 使用 TOS 内网上传，默认使用公网
+   * </pre>
+   *
+   * <code>string ClientNetWorkMode = 9;</code>
+   * @return The bytes for clientNetWorkMode.
+   */
+  com.google.protobuf.ByteString
+      getClientNetWorkModeBytes();
 }

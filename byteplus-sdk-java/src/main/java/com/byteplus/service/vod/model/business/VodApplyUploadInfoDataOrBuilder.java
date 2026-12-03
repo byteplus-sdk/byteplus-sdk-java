@@ -33,4 +33,31 @@ public interface VodApplyUploadInfoDataOrBuilder extends
    * <code>.Byteplus.Vod.Models.Business.VodUploadAddress UploadAddress = 1;</code>
    */
   com.byteplus.service.vod.model.business.VodUploadAddressOrBuilder getUploadAddressOrBuilder();
+
+  /**
+   * <pre>
+   * 内网上传信息。仅 ClientNetWorkMode 为 vpc-inner 时返回
+   * </pre>
+   *
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 3;</code>
+   * @return Whether the vpcTosUploadAddress field is set.
+   */
+  boolean hasVpcTosUploadAddress();
+  /**
+   * <pre>
+   * 内网上传信息。仅 ClientNetWorkMode 为 vpc-inner 时返回
+   * </pre>
+   *
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 3;</code>
+   * @return The vpcTosUploadAddress.
+   */
+  com.byteplus.service.vod.model.business.VpcTosUploadAddress getVpcTosUploadAddress();
+  /**
+   * <pre>
+   * 内网上传信息。仅 ClientNetWorkMode 为 vpc-inner 时返回
+   * </pre>
+   *
+   * <code>.Byteplus.Vod.Models.Business.VpcTosUploadAddress VpcTosUploadAddress = 3;</code>
+   */
+  com.byteplus.service.vod.model.business.VpcTosUploadAddressOrBuilder getVpcTosUploadAddressOrBuilder();
 }

@@ -30,6 +30,9 @@ import java.text.DateFormat;
 import com.byteplus.model.ServiceInfo;
 import com.byteplus.model.Credentials;
 import com.byteplus.model.ApiInfo;
+import com.byteplus.model.beans.PartInputStream;
+import com.byteplus.service.vod.UploadException;
+
 public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl implements com.byteplus.service.vod.IVodService {
 	
     // 静态字段引用唯一实例:
@@ -235,7 +238,7 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
             com.byteplus.helper.VodUploadProgressListenerHelper.sendVodUploadEvent(listener, com.byteplus.helper.VodUploadProgressEventType.FILE_SIZE_EVENT, totalM3U8Size);
             uploadM3U8Segments(vodUploadMediaRequest, parseResult.segments, fileSizeMap, listener);
         }
-        com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = uploadToB(vodUploadMediaRequest.getSpaceName(), vodUploadMediaRequest.getFilePath(), "media", vodUploadMediaRequest.getFileName(), vodUploadMediaRequest.getFileExtension(), vodUploadMediaRequest.getStorageClass(), vodUploadMediaRequest.getUploadHostPrefer(), listener);
+        com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = uploadToB(vodUploadMediaRequest.getSpaceName(), vodUploadMediaRequest.getFilePath(), "media", vodUploadMediaRequest.getFileName(), vodUploadMediaRequest.getFileExtension(), vodUploadMediaRequest.getClientNetWorkMode(), vodUploadMediaRequest.getStorageClass(), vodUploadMediaRequest.getUploadHostPrefer(), listener);
         com.byteplus.service.vod.model.request.VodCommitUploadInfoRequest vodCommitUploadInfoRequest = com.byteplus.service.vod.model.request.VodCommitUploadInfoRequest.newBuilder()
                 .setSpaceName(vodUploadMediaRequest.getSpaceName())
                 .setSessionKey(uploadCompleteInfo.getSessionKey())
@@ -385,7 +388,8 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
                             .setSpaceName(vodUploadMediaRequest.getSpaceName())
                             .setFilePath(segment.filePath)
                             .setFileName(segmentFileName)
-                            .setFileExtension(fileExt);
+                            .setFileExtension(fileExt)
+                            .setClientNetWorkMode(vodUploadMediaRequest.getClientNetWorkMode());
             com.byteplus.service.vod.model.response.VodCommitUploadInfoResponse uploadResponse = null;
             int retryCount = 3;
             Exception lastException = null;
@@ -424,7 +428,7 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
         }
     }
 
-    private com.byteplus.model.beans.UploadCompleteInfo uploadToB(String spaceName, String filePath, String fileType, String fileName, String fileExtension, int storageClass, String uploadHostPrefer, com.byteplus.helper.VodUploadProgressListener listener) throws Exception {
+    private com.byteplus.model.beans.UploadCompleteInfo uploadToB(String spaceName, String filePath, String fileType, String fileName, String fileExtension, String clientNetWorkMode, int storageClass, String uploadHostPrefer, com.byteplus.helper.VodUploadProgressListener listener) throws Exception {
             java.io.File file = new java.io.File(filePath);
             if (!(file.isFile() && file.exists())) {
                 throw new Exception(com.byteplus.error.SdkError.getErrorDesc(com.byteplus.error.SdkError.ENOFILE));
@@ -439,11 +443,17 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
                     .setFileExtension(fileExtension)
                     .setStorageClass(storageClass)
                     .setUploadHostPrefer(uploadHostPrefer)
+                    .setClientNetWorkMode(clientNetWorkMode)
+                    .setFileSize(file.length())
                     .build();
 
             com.byteplus.service.vod.model.response.VodApplyUploadInfoResponse vodApplyUploadInfoResponse = applyUploadInfo(vodApplyUploadInfoRequest);
             if (vodApplyUploadInfoResponse.getResponseMetadata().hasError()) {
                 throw new Exception(vodApplyUploadInfoResponse.getResponseMetadata().getError().getMessage());
+            }
+            com.byteplus.service.vod.model.business.VpcTosUploadAddress vpcTosUploadAddress = vodApplyUploadInfoResponse.getResult().getData().getVpcTosUploadAddress();
+            if (!vpcTosUploadAddress.getUploadMode().equals("")){
+                return this.vpcUpload(vodApplyUploadInfoResponse.getResult(), file, listener);
             }
             com.byteplus.service.vod.model.business.VodUploadAddress vodUploadAddress = vodApplyUploadInfoResponse.getResult().getData().getUploadAddress();
             if (!vodApplyUploadInfoResponse.hasResult() || vodUploadAddress.getStoreInfosCount() == 0) {
@@ -474,6 +484,164 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
             com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = new com.byteplus.model.beans.UploadCompleteInfo(oid, sessionKey);
             return uploadCompleteInfo;
      }
+
+    private com.byteplus.model.beans.UploadCompleteInfo vpcUpload(com.byteplus.service.vod.model.business.VodApplyUploadInfoResult applyResult,java.io.File file, com.byteplus.helper.VodUploadProgressListener listener) throws Exception{
+        com.byteplus.service.vod.model.business.VpcTosUploadAddress vpcTosUploadAddress = applyResult.getData().getVpcTosUploadAddress();
+        com.byteplus.service.vod.model.business.VodUploadAddress vodUploadAddress =  applyResult.getData().getUploadAddress();
+        String oid = vodUploadAddress.getStoreInfos(0).getStoreUri();
+        String sessionKey = vodUploadAddress.getSessionKey();
+        com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = new com.byteplus.model.beans.UploadCompleteInfo(oid, sessionKey);
+
+        if (vpcTosUploadAddress.getQuickCompleteMode().equals("enable")) {
+            return uploadCompleteInfo;
+        }
+
+        if (vpcTosUploadAddress.getUploadMode().equals("direct")){
+            this.vpcPut(vpcTosUploadAddress, file, listener);
+        } else if (vpcTosUploadAddress.getUploadMode().equals("part")){
+            this.vpcPartUpload(vpcTosUploadAddress.getPartUploadInfo(), file,listener);
+        }
+
+        return uploadCompleteInfo;
+    }
+
+    private void vpcPartUpload(com.byteplus.service.vod.model.business.PartUploadInfo partUploadInfo, java.io.File file,com.byteplus.helper.VodUploadProgressListener listener) throws Exception {
+        if (partUploadInfo == null){
+            throw new UploadException(-1, -1, "empty param");
+        }
+
+        long size = file.length();
+        long chunkSize = partUploadInfo.getPartSize();
+        long totalNum = size / chunkSize;
+        if (size % chunkSize == 0) {
+            totalNum--;
+        }
+
+        if (partUploadInfo.getPartPutUrlsList().size() != totalNum + 1) {
+            throw new UploadException(-1, -1, "mismatch part upload");
+        }
+
+        long partNumber = 0;
+        long offset = 0;
+        List<String> etagList = new ArrayList<>();
+        for (long i = 0; i < totalNum; i++) {
+            try (InputStream fileInputStream = new FileInputStream(file)) {
+                fileInputStream.skip(offset);
+                try (InputStream inputStream = com.byteplus.helper.Utils.newRepeatableInputStream(new PartInputStream(fileInputStream, chunkSize))) {
+                    String etag = this.vpcPartPut(partUploadInfo.getPartPutUrlsList().get((int) i),inputStream);
+                    etagList.add(etag);
+                    com.byteplus.helper.VodUploadProgressListenerHelper.sendVodUploadEvent(listener, com.byteplus.helper.VodUploadProgressEventType.UPLOAD_BYTES_EVENT, chunkSize);
+                    offset += chunkSize;
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
+
+        long lastChunkSize = size - offset;
+        try (InputStream fileInputStream = new FileInputStream(file)) {
+            fileInputStream.skip(offset);
+            try (InputStream inputStream = com.byteplus.helper.Utils.newRepeatableInputStream(new PartInputStream(fileInputStream, lastChunkSize))) {
+                String etag = this.vpcPartPut(partUploadInfo.getPartPutUrlsList().get((int)totalNum),inputStream);
+                etagList.add(etag);
+                com.byteplus.helper.VodUploadProgressListenerHelper.sendVodUploadEvent(listener, com.byteplus.helper.VodUploadProgressEventType.UPLOAD_BYTES_EVENT, lastChunkSize);
+            } catch (Exception e) {
+                throw e;
+            }
+        }
+
+        this.vpcPost(partUploadInfo, etagList);
+    }
+
+    private void vpcPost(com.byteplus.service.vod.model.business.PartUploadInfo partUploadInfo, List<String> etagList) throws Exception{
+        String partsInfo = IntStream.range(0, etagList.size()).mapToObj(i -> String.format("{\"PartNumber\":%d,\"Etag\":%s}", i + 1, etagList.get(i))).collect(Collectors.joining(",", "", ""));
+        String body = String.format("{\"Parts\": [%s]}", partsInfo);
+        Map<String, String> headers = partUploadInfo.getCompleteUrlHeadersMap();
+        HttpResponse httpResponse = this.postDataWithResponse(partUploadInfo.getCompletePartUrl(), body.getBytes(), headers);
+        if (httpResponse == null){
+            throw new UploadException(-1, -1, "http null resp");
+        }
+
+        if (httpResponse.getStatusLine().getStatusCode() != 200){
+            Header logIdHeader = httpResponse.getFirstHeader("x-tos-request-id");
+            String logId = "";
+            if (logIdHeader != null){
+                logId = logIdHeader.getValue();
+            }
+            throw new UploadException(-1, -1, "post error: " + logId);
+        }
+    }
+
+    private String vpcPartPut(String putUrl, InputStream inputStream)throws Exception{
+        inputStream.mark(0);
+        long crc64Ecma = com.byteplus.helper.Utils.crc64Ecma(inputStream);
+        inputStream.reset();
+
+        HttpResponse httpResponse = this.putDataWithResponse(putUrl, inputStream, null);
+
+        if (httpResponse == null){
+            throw new UploadException(-1, -1, "http null resp");
+        }
+
+        if (httpResponse.getStatusLine().getStatusCode() != 200){
+            Header logIdHeader = httpResponse.getFirstHeader("x-tos-request-id");
+            String logId = "";
+            if (logIdHeader != null){
+                logId = logIdHeader.getValue();
+            }
+            throw new UploadException(-1, -1, "put error: " + logId);
+        }
+
+        Header crc64Header = httpResponse.getFirstHeader("x-tos-hash-crc64ecma");
+        if (crc64Header != null){
+            String headerCrc64 = crc64Header.getValue();
+            if (!Long.toUnsignedString(crc64Ecma).equals(headerCrc64)) {
+                throw new UploadException(-1, -1, "integrity check failed");
+            }
+        }
+
+        String etag = "";
+        Header etagHeader = httpResponse.getFirstHeader("ETag");
+        if (etagHeader != null){
+            etag = etagHeader.getValue();
+        }
+
+        return etag;
+    }
+
+    private void vpcPut(com.byteplus.service.vod.model.business.VpcTosUploadAddress vpcTosUploadAddress, java.io.File file,com.byteplus.helper.VodUploadProgressListener listener) throws Exception{
+        String putUrl = vpcTosUploadAddress.getPutUrl();
+        try (InputStream inputStream = com.byteplus.helper.Utils.newRepeatableInputStream(new java.io.FileInputStream(file))) {
+            inputStream.mark(0);
+            long crc64Ecma = com.byteplus.helper.Utils.crc64Ecma(inputStream);
+            inputStream.reset();
+
+            Map<String, String> headers = vpcTosUploadAddress.getPutUrlHeadersMap();
+            HttpResponse httpResponse = this.putDataWithResponse(putUrl, inputStream, headers);
+            com.byteplus.helper.VodUploadProgressListenerHelper.sendVodUploadEvent(listener, com.byteplus.helper.VodUploadProgressEventType.UPLOAD_BYTES_EVENT, file.length() - 1);
+
+            if (httpResponse == null){
+                throw new UploadException(-1, -1, "http null resp");
+            }
+
+            if (httpResponse.getStatusLine().getStatusCode() != 200){
+                Header logIdHeader = httpResponse.getFirstHeader("x-tos-request-id");
+                String logId = "";
+                if (logIdHeader != null){
+                    logId = logIdHeader.getValue();
+                }
+                throw new UploadException(-1, -1, "put error: " + logId);
+            }
+
+            Header crc64Header = httpResponse.getFirstHeader("x-tos-hash-crc64ecma");
+            if (crc64Header != null){
+                String headerCrc64 = crc64Header.getValue();
+                if (!Long.toUnsignedString(crc64Ecma).equals(headerCrc64)) {
+                    throw new UploadException(-1, -1, "integrity check failed");
+                }
+            }
+        }
+    }
 
     private void directUpload(String host, String oid, String auth, List<com.byteplus.service.vod.model.business.VodHeaderPair> uploadHeaderList, File file, Retryer retryer, int storageClass, com.byteplus.helper.VodUploadProgressListener listener) throws Exception {
             String oidEncode = StringUtils.replace(oid, " ", "%20");
@@ -608,7 +776,7 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
 
     @Override
     public com.byteplus.service.vod.model.response.VodCommitUploadInfoResponse uploadMaterial(com.byteplus.service.vod.model.request.VodUploadMaterialRequest vodUploadMaterialRequest, com.byteplus.helper.VodUploadProgressListener listener) throws Exception {
-            com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = uploadToB(vodUploadMaterialRequest.getSpaceName(), vodUploadMaterialRequest.getFilePath(), vodUploadMaterialRequest.getFileType(), vodUploadMaterialRequest.getFileName(), vodUploadMaterialRequest.getFileExtension(), 0, vodUploadMaterialRequest.getUploadHostPrefer(), listener);
+            com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = uploadToB(vodUploadMaterialRequest.getSpaceName(), vodUploadMaterialRequest.getFilePath(), vodUploadMaterialRequest.getFileType(), vodUploadMaterialRequest.getFileName(), vodUploadMaterialRequest.getFileExtension(), vodUploadMaterialRequest.getClientNetWorkMode(), 0, vodUploadMaterialRequest.getUploadHostPrefer(), listener);
 
             com.byteplus.service.vod.model.request.VodCommitUploadInfoRequest vodCommitUploadInfoRequest = com.byteplus.service.vod.model.request.VodCommitUploadInfoRequest.newBuilder()
                     .setSpaceName(vodUploadMaterialRequest.getSpaceName())
@@ -625,7 +793,7 @@ public class VodServiceImpl extends com.byteplus.service.BaseServiceImpl impleme
     }
 
     private com.byteplus.service.vod.model.response.VodCommitUploadInfoResponse uploadObject(com.byteplus.service.vod.model.request.VodUploadMediaRequest vodUploadMediaRequest, com.byteplus.helper.VodUploadProgressListener listener) throws Exception {
-        com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = uploadToB(vodUploadMediaRequest.getSpaceName(), vodUploadMediaRequest.getFilePath(), "object", vodUploadMediaRequest.getFileName(), vodUploadMediaRequest.getFileExtension(), vodUploadMediaRequest.getStorageClass(), vodUploadMediaRequest.getUploadHostPrefer(), listener);
+        com.byteplus.model.beans.UploadCompleteInfo uploadCompleteInfo = uploadToB(vodUploadMediaRequest.getSpaceName(), vodUploadMediaRequest.getFilePath(), "object", vodUploadMediaRequest.getFileName(), vodUploadMediaRequest.getFileExtension(), vodUploadMediaRequest.getClientNetWorkMode(), vodUploadMediaRequest.getStorageClass(), vodUploadMediaRequest.getUploadHostPrefer(), listener);
         com.byteplus.service.vod.model.request.VodCommitUploadInfoRequest vodCommitUploadInfoRequest = com.byteplus.service.vod.model.request.VodCommitUploadInfoRequest.newBuilder()
                 .setSpaceName(vodUploadMediaRequest.getSpaceName())
                 .setSessionKey(uploadCompleteInfo.getSessionKey())

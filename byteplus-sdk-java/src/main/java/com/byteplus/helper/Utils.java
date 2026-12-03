@@ -14,6 +14,10 @@ import org.apache.http.message.BasicNameValuePair;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.io.UnsupportedEncodingException;
+import java.io.*;
+import com.byteplus.model.beans.PartInputStream;
+import com.byteplus.model.beans.ReUsePartFileInputStream;
+import com.byteplus.model.beans.ReUseFileInputStream;
 import java.net.URLEncoder;
 import java.security.MessageDigest;
 import java.util.*;
@@ -125,6 +129,47 @@ public class Utils {
         CRC32 crc = new CRC32();
         crc.update(bytes, 0, bytes.length);
         return crc.getValue();
+    }
+
+    public static long crc64Ecma(InputStream inputStream) throws Exception {
+        byte[] buffer = new byte[64 * 1024];
+        Crc64Ecma crc = new Crc64Ecma();
+        crc.reset();
+        int n = 0;
+        while (-1 != (n = inputStream.read(buffer))) {
+            crc.update(buffer, 0, n);
+        }
+        return crc.getValue();
+    }
+
+    public static InputStream newRepeatableInputStream(PartInputStream original) throws IOException {
+        InputStream repeatable = null;
+        if (!original.markSupported()) {
+            if (original.getWrappedInputStream() instanceof FileInputStream) {
+                repeatable = new ReUsePartFileInputStream(original);
+            } else {
+                repeatable = new BufferedInputStream(original, 524288);
+            }
+        } else {
+            repeatable = original;
+        }
+
+        return (InputStream) repeatable;
+    }
+
+    public static InputStream newRepeatableInputStream(InputStream original) throws IOException {
+        InputStream repeatable = null;
+        if (!original.markSupported()) {
+            if (original instanceof FileInputStream) {
+                repeatable = new ReUseFileInputStream((FileInputStream) original);
+            } else {
+                repeatable = new BufferedInputStream(original, 524288);
+            }
+        } else {
+            repeatable = original;
+        }
+
+        return (InputStream) repeatable;
     }
 
     // 对于List类型entry，逗号连接生成string value
